@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Beer League playoffs</title>
-<meta name="claude:search" content="A fantasy football playoff site for A Really Big Beer League. It shows the winners bracket and a reverse losers bracket called the Toilet Bowl, where losing teams advance and the last one runs a beer mile. Visitors tap teams to pick winners, see live betting-style odds for the title and the beer mile and read a scouting report and trade report on all 12 teams; visitors place pretend beer buck bets on a slip; the commissioner enters scores and posts bets. On phones it works like an app, with a bottom tab bar, a bracket you swipe by round and a pull-up bet slip. The betting window has a black sportsbook layout with odds tiles and a bet slip on the right. Illustrated with a golden beer mug trophy, a toilet, a grass field, bathroom tile and a running track.">
+<meta name="claude:search" content="A fantasy football playoff site for A Really Big Beer League. It shows the winners bracket and a reverse losers bracket called the Toilet Bowl, where losing teams advance and the last one runs a beer mile. Visitors tap teams to pick winners, see live betting-style odds for the title and the beer mile and read a scouting report and trade report on all 12 teams; visitors place pretend beer buck bets on a slip; the commissioner enters scores and posts bets. On phones it works like an app, with a bottom tab bar, a bracket you swipe by round and a pull-up bet slip. The betting window has a black sportsbook layout with odds tiles and a bet slip on the right. The animated top scene shows a tap filling a beer mug trophy, a football kicked through the uprights and another flushed down a toilet. Illustrated with a grass field, bathroom tile and a running track.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="A Really Big Beer League playoffs">
 <meta property="og:description" content="Six teams play for the mug. Six play to not run a beer mile. Place your bets.">
@@ -37,42 +37,73 @@ button{cursor:pointer}
 .hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin-top:8px}
 .hero a{color:inherit;font-weight:700;padding:10px 0;text-underline-offset:4px}
 .hero svg{display:block;width:100%;height:clamp(290px,36vw,440px)}
-@keyframes bob{50%{transform:translateY(5px) rotate(4deg)}}
-.ball{animation:bob 3s ease-in-out infinite;transform-origin:745px 262px}
+/* one 22 second loop: tap fills the mug, field goal, flush, mug gets chugged. With reduced motion it rests on a full mug */
+.hero{overflow:clip}.beer,.head,.pour,.lever,.kick,.good,.gulp,.ring,.water,.handle,.drops{animation:22s linear infinite}
+.pour,.kick,.good,.ring,.drops{opacity:0}
+.beer{animation-name:beer}@keyframes beer{0%,3%{transform:translateY(176px)}39%,90%{transform:none}98%,100%{transform:translateY(176px)}}
+.head{animation-name:head}@keyframes head{0%,33%{transform:scale(0)}40%{transform:scale(1.07)}43%,89%{transform:none}94%,100%{transform:scale(0)}}
+.pour{animation-name:pour}@keyframes pour{0%,1%{opacity:1;transform:scaleY(0)}3%,38%{opacity:1;transform:none}39%,100%{opacity:0;transform:none}}
+.handle{animation-name:handle}@keyframes handle{0%{transform:none}2%,37%{transform:rotate(32deg)}39%,100%{transform:none}}
+.kick{animation-name:kick}@keyframes kick{0%,45%{opacity:0;transform:translate(0,330px) scale(2.6);animation-timing-function:cubic-bezier(.15,.6,.5,1)}45.5%{opacity:1;transform:translate(0,310px) scale(2.5);animation-timing-function:cubic-bezier(.2,.7,.5,1)}51%{opacity:1;transform:translate(6px,-18px) scale(.8);animation-timing-function:ease-in}54%{opacity:1;transform:translate(9px,40px) scale(.4)}54.5%,100%{opacity:0;transform:translate(9px,48px) scale(.35)}}
+.spin{animation:spin .4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.good{animation-name:good}@keyframes good{0%,52%{opacity:0;transform:scale(.4)}53.5%{opacity:1;transform:scale(1.15)}55%,60%{opacity:1;transform:none}62%,100%{opacity:0;transform:none}}
+.lever{animation-name:lever}@keyframes lever{0%,64%{transform:none}65.5%,68%{transform:rotate(-28deg)}70%,100%{transform:none}}
+.gulp{animation-name:gulp}@keyframes gulp{0%,66%{transform:none}70%{transform:rotate(400deg) scale(.8)}74%{transform:translateY(12px) rotate(1000deg) scale(0)}80%{transform:translateY(12px) rotate(1080deg) scale(0)}82.5%{transform:translateY(-86px) rotate(1065deg) scale(1.1);animation-timing-function:ease-in}85%{transform:translateY(8px) rotate(1085deg)}87%,100%{transform:rotate(1080deg)}}
+.ring{animation-name:ring}@keyframes ring{0%,65%{opacity:0;transform:none}67%,73%{opacity:1}77%,100%{opacity:0;transform:rotate(1080deg) scale(.5)}}
+.water{animation-name:water}@keyframes water{0%,67%{transform:none}75%,78%{transform:scale(.62)}82%,100%{transform:none}}
+.drops{animation-name:drops}@keyframes drops{0%,80.5%{opacity:0;transform:translateY(10px) scale(.3)}81.5%{opacity:1}84.5%{opacity:1;transform:translateY(-46px) scale(1.15)}86%,100%{opacity:0;transform:translateY(-20px) scale(1.25)}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px) rotate(4deg)}}
 </style>
 <header class="hero">
 <h1>A Really Big Beer League playoffs</h1>
 <p>Six teams play for the mug. Six play to not run a beer mile.</p>
 <nav><a href="#winners">Winners bracket</a><a href="#toilet">Toilet Bowl</a><a href="#bets">Place bets</a><a href="#mile">Beer mile</a><a href="#scouting">Scouting report</a></nav>
-<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A golden beer mug trophy and a toilet with a football in it, side by side on a football field">
+<svg viewBox="225 -42 750 462" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A beer tap fills a mug trophy while a football flies through the uprights and another gets flushed down a toilet">
 <defs>
 <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffdc63"/><stop offset="1" stop-color="#e69a17"/></linearGradient>
 <linearGradient id="wt" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e2ea"/></linearGradient>
+<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#f4f8fa"/><stop offset="1" stop-color="#8fa1ac"/></linearGradient>
 <clipPath id="mug"><path d="M372 150h136l-10 170H382z"/></clipPath>
+<g id="pig"><path d="M-30 0Q0-34 30 0 0 34-30 0z" fill="#8c4320"/><path d="M-13-3q13-7 26 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M-7-8v8M0-9v8M7-8v8" stroke="#fff" stroke-width="2.500"/></g>
 </defs>
-<g fill="#fff" opacity=".5"><path d="M60 110q10-36 48-28 22-34 58-8 44-8 46 36z"/><path d="M960 90q12-34 50-26 24-30 58-4 40-4 42 30z"/></g>
-<path d="M0 270Q150 215 330 236T700 228t300 8 200-12v196H0z" fill="#1f6b3a"/>
-<path d="M0 300h1200v120H0z" style="fill:var(--grass)"/>
-<g style="fill:var(--stripe)"><path d="M120 300h110L150 420H0zM400 300h100L460 420H310zM680 300h100l70 120H700zM960 300h110l130 100v20h-130z"/></g>
-<g stroke="#fff" stroke-width="4" opacity=".8"><path d="M0 302h1200M600 302v118"/></g>
-<g fill="none" stroke="#ffe04a" stroke-width="11" stroke-linecap="round"><path d="M600 318v-96M526 222h148M526 222V28M674 222V28"/></g>
+<g fill="#fff" opacity=".5"><path d="M60 110q10-36 48-28 22-34 58-8 44-8 46 36z"/><path d="M960 90q12-34 50-26 24-30 58-4 40-4 42 30z"/><path d="M-420 80q10-36 48-28 22-34 58-8 44-8 46 36z"/><path d="M1420 130q12-34 50-26 24-30 58-4 40-4 42 30z"/></g>
+<path d="M-1400 250Q-900 190-500 240T0 270Q150 215 330 236T700 228t300 8 200-12q300-30 600 14t800-10v196h-4000z" fill="#1f6b3a"/>
+<path d="M-1400 300h4000v120h-4000z" style="fill:var(--grass)"/>
+<g style="fill:var(--stripe)"><path d="M120 300h110L150 420H0zM400 300h100L460 420H310zM680 300h100l70 120H700zM960 300h110l130 120h-150zM-160 300h110L-160 420h-150zM-440 300h110L-470 420h-150zM1240 300h110l190 120h-150zM1520 300h110l230 120h-150z"/></g>
+<path d="M-1400 302h4000M600 302v118" stroke="#fff" stroke-width="4" opacity=".8"/>
+<path d="M600 318v-96M526 222h148M526 222V28M674 222V28" fill="none" stroke="#ffe04a" stroke-width="11" stroke-linecap="round"/>
+<!-- field goal -->
+<g transform="translate(594 110)"><g class="kick"><g class="spin"><use href="#pig"/></g></g></g>
+<g transform="translate(600 150)"><g class="good"><text text-anchor="middle" font-size="33" font-family="Alfa Slab One,Georgia,serif" fill="#fff" stroke="#16231b" stroke-width="6" paint-order="stroke">Good!</text></g></g>
+<!-- beer tap -->
+<ellipse cx="318" cy="398" rx="52" ry="8" opacity=".25"/>
+<path d="M284 382h68v14h-68z" fill="#6d7f8a"/><path d="M304 44h28v340h-28z" fill="url(#st)"/><path d="M304 24q0-10 10-10h122q18 0 18 18v18h-28v-8H304z" fill="url(#st)"/><path d="M304 40h122v4H304z" fill="#7a8c97"/><path d="M429 50h22l-4 14h-14z" fill="#6d7f8a"/>
+<g transform="translate(404 18)"><g class="handle"><path d="M-5 0h10v-8H-5z" fill="#6d7f8a"/><path d="M-9-8h18l4-44q-13-9-26 0z" fill="#b93c2b"/><path d="M3-8h6l4-44q-4-3-8-4z" fill="#8c2a1d"/></g></g>
 <!-- mug trophy -->
 <ellipse cx="452" cy="397" rx="120" ry="12" opacity=".25"/>
 <path d="M352 348h176v48H352z" fill="#7a3b1c"/><path d="M468 348h60v48h-60z" fill="#5b2a12"/><path d="M382 322h116l16 28H366z" fill="#a85425"/>
 <path d="M392 360h96v24h-96z" fill="#ffdc63"/><text x="440" y="378" text-anchor="middle" font-size="16" font-family="Alfa Slab One,Georgia,serif" fill="#4d210d">CHAMP</text>
 <path d="M502 182q66-6 60 50-6 50-64 48" fill="none" stroke="#d98c12" stroke-width="20"/>
-<path d="M372 150h136l-10 170H382z" fill="url(#gold)"/>
-<g clip-path="url(#mug)"><path d="M470 140h50v190h-50z" fill="#c97c0c" opacity=".45"/><path d="M392 140h14v190h-14zM426 140h12v190h-12z" fill="#fff3b8" opacity=".75"/></g>
-<path d="M360 160q-14-30 16-38 8-32 42-22 26-28 52 0 40-6 42 26 24 14 4 36-10 12-24 2-4 30-18 28-14-2-12-28-40 12-62-2-24 14-40-2z" fill="#fff"/>
-<path d="M470 100q40-6 42 26 24 14 4 36-10 12-24 2 10-40-22-64z" fill="#dfe8ee"/>
+<path d="M372 150h136l-10 170H382z" fill="#eaf6fb" opacity=".75"/>
+<g clip-path="url(#mug)">
+<g transform="translate(440 62)"><g class="pour"><path d="M-6 0H6V262H-6z" fill="#f3ab22"/><path d="M-6 0h4v262h-4z" fill="#ffd968"/></g></g>
+<g class="beer"><path d="M365 160h150v170H365z" fill="url(#gold)"/><path d="M470 160h50v170h-50z" fill="#c97c0c" opacity=".45"/><path d="M365 168v-12q10-12 22-4 12-12 26-2 12-11 26 0 13-11 26 1 13-10 25 1 14-8 25 4v12z" fill="#fff"/><g fill="#fff3b8"><circle cx="412" cy="300" r="3"/><circle cx="450" cy="250" r="4"/><circle cx="428" cy="215" r="3"/><circle cx="478" cy="280" r="3"/></g></g>
+<path d="M392 140h14v190h-14zM426 140h8v190h-8z" fill="#fff" opacity=".4"/></g>
+<g transform="translate(440 62)"><g class="pour"><path d="M-6 0H6V90H-6z" fill="#f3ab22"/><path d="M-6 0h4v90h-4z" fill="#ffd968"/></g></g>
+<path d="M372 150h136l-10 170H382z" fill="none" stroke="#d98c12" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(440 160)"><g class="head"><g transform="translate(-440 -160)"><path d="M360 160q-14-30 16-38 8-32 42-22 26-28 52 0 40-6 42 26 24 14 4 36-10 12-24 2-4 30-18 28-14-2-12-28-40 12-62-2-24 14-40-2z" fill="#fff"/><path d="M470 100q40-6 42 26 24 14 4 36-10 12-24 2 10-40-22-64z" fill="#dfe8ee"/></g></g></g>
 <!-- toilet -->
 <ellipse cx="756" cy="397" rx="118" ry="12" opacity=".25"/>
-<path d="M700 112q0-12 12-12h116q12 0 12 12v12H700z" fill="#fff"/><path d="M708 124h124v118H708z" fill="url(#wt)"/><path d="M724 140h30v9h-30z" fill="#93a9b5"/>
+<path d="M700 112q0-12 12-12h116q12 0 12 12v12H700z" fill="#fff"/><path d="M708 124h124v118H708z" fill="url(#wt)"/>
+<g transform="translate(744 133)"><g class="lever"><path d="M4-5h-34v10H4z" fill="#93a9b5"/><circle r="7" fill="#7a919e"/></g></g>
 <ellipse cx="748" cy="206" rx="70" ry="66" fill="#fff" stroke="#c3d3dc" stroke-width="5"/>
 <path d="M652 268h198q-4 66-62 84l14 44h-104l12-44q-50-22-58-84z" fill="url(#wt)"/><path d="M790 270h60q-4 66-62 84l14 42h-34z" fill="#b5c9d4"/>
-<ellipse cx="750" cy="268" rx="104" ry="28" fill="#fff" stroke="#b7c9d3" stroke-width="3"/><ellipse cx="750" cy="268" rx="78" ry="18" fill="#2f9fc6"/>
-<g class="ball"><path d="M702 264q44-52 92-4-44 30-92 4z" fill="#8c4320"/><path d="M724 250q24-14 48 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M736 240v10M748 238v10M760 240v10" stroke="#fff" stroke-width="3"/></g>
-<path d="M672 268q78 26 156 0 0 18-78 18t-78-18z" fill="#57bfe0"/>
+<ellipse cx="750" cy="268" rx="104" ry="28" fill="#fff" stroke="#b7c9d3" stroke-width="3"/><ellipse cx="750" cy="268" rx="80" ry="19" fill="#c5d6df"/>
+<g transform="translate(750 269)"><g class="water"><ellipse rx="78" ry="18" fill="#2f9fc6"/></g></g>
+<g transform="translate(750 269) scale(1 .23)"><g class="ring" fill="none" stroke="#d5f3ff" stroke-width="7" stroke-linecap="round"><path d="M0-62A62 62 0 0 1 62 0M0 62A62 62 0 0 1-62 0M-38 0A38 38 0 0 1 0-38M38 0A38 38 0 0 1 0 38"/></g></g>
+<g transform="translate(748 256)"><g class="gulp"><g class="bob"><use href="#pig" transform="scale(1.5 1.15)"/></g></g></g>
+<g transform="translate(748 250)"><g class="drops" fill="#8fdcf5"><path d="M-46 0q-7 11 0 14 7-3 0-14zM44-4q-7 11 0 14 7-3 0-14zM-24-22q-6 10 0 13 6-3 0-13zM26-26q-6 10 0 13 6-3 0-13z"/></g></g>
+<g transform="translate(750 269)"><g class="water"><path d="M-78 0q78 26 156 0 0 18-78 18T-78 0z" fill="#57bfe0"/></g></g>
 </svg>
 </header>
 
@@ -241,7 +272,7 @@ body[data-tab=trades] #scouting>.in>:is(h2,p,.sc),body[data-tab=scouting] .tr{di
 .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0b0d0c;border-top:1px solid #2c322f;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:61px;color:#9aa69f;text-decoration:none;font-weight:700;font-size:13px;line-height:1}.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current]{color:#f7b733}
-.hero{padding-top:18px}.hero h1{font-size:30px}.hero p{font-size:16px;margin-top:8px}.hero nav{display:none}.hero svg{height:168px;margin-top:4px}
+.hero{padding-top:18px}.hero h1{font-size:30px}.hero p{font-size:16px;margin-top:8px}.hero nav{display:none}.hero svg{height:196px;margin-top:4px}
 #winners{padding:0 0 30px;min-height:0;background:repeating-linear-gradient(var(--grass) 0 70px,var(--stripe) 70px 140px)}
 #winners::before{inset:40px 0 0;border:0;border-top:5px solid #fff;background:repeating-linear-gradient(#ffffffa0 0 2px,transparent 2px 14px) 4px 0/9px 100% no-repeat,repeating-linear-gradient(#ffffffa0 0 2px,transparent 2px 14px) calc(100% - 4px) 0/9px 100% no-repeat}
 #winners>.in{padding:22px 16px 0}.ez{position:static;width:auto;height:40px}.ez span{writing-mode:horizontal-tb;transform:none;font-size:clamp(15px,5vw,21px)}
