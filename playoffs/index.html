@@ -302,7 +302,8 @@ body[data-tab=trades] #scouting>.in>:is(h2,p,.sc),body[data-tab=scouting] .tr{di
 #winners>.in{padding:22px 16px 0}.ez{position:static;width:auto;height:40px}.ez span{writing-mode:horizontal-tb;transform:none;font-size:clamp(15px,5vw,21px)}
 #toilet{padding-bottom:30px}.neon{font-size:clamp(34px,10.4vw,44px)}.tp{margin-top:18px}.tp li{padding:9px 8px;font-size:14px;line-height:1.2}.tp li b{font-size:16px;line-height:1.1;margin-bottom:2px}.tp li:first-child{flex-basis:44px;margin-right:-16px}.tp li:first-child svg{width:44px}.tp li:nth-child(2){padding-left:21px}.bar{gap:10px}.bar p,#toilet>.in>p{font-size:16px;line-height:1.4}
 .rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:18px;padding:4px;border-radius:12px;background:#0b0d0cd9}
-.rounds button{min-height:48px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;font-size:15px;line-height:1.15}.rounds small{display:block;font-size:13px;font-weight:500;opacity:.8}.rounds button[aria-pressed=true]{background:#fff;color:#16231b}
+.rounds button{min-height:48px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;font-size:15px;line-height:1.15}#bl .gr{transition:translate .55s .2s cubic-bezier(.2,.9,.3,1.1),opacity .4s .25s}#bl:not([data-r="1"]) .col:nth-child(2) .gr{translate:0 var(--h)}#bl:not([data-r="2"]) .loo2 .gr{opacity:0}
+.rounds small{display:block;font-size:13px;font-weight:500;opacity:.8}.rounds button[aria-pressed=true]{background:#fff;color:#16231b}
 .br{grid-template-columns:repeat(3,min(78vw,320px));gap:30px;margin:8px -16px 0;padding:4px 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}.br::-webkit-scrollbar{display:none}
 .br::after{content:"";width:calc(100vw - min(78vw,320px) - 62px)}.br{grid-template-columns:repeat(3,min(78vw,320px)) auto}
 .col{scroll-snap-align:start;min-height:470px}.br h3{display:none}
@@ -393,7 +394,7 @@ function bracket(k,top,bot,names){
   const first=k=="W"?[bye(top)+match("W1"),match("W2")+bye(bot)]:[bye(top)+match("L1"),match("L2")+bye(bot)];
   const gr=(t,c,css)=>k=="L"?`<span class="gr" aria-hidden="true" style="color:${c};${css}">${t}</span>`:"";
   return`<div class="col"><h3>${names[0]}, Week 15</h3>${first.map(x=>`<div class="pair">${x}</div>`).join("<div style='height:14px;flex:none'></div>")}</div>
-  <div class="col"><h3>${names[1]}, Week 16</h3><div class="pair">${match(k+"3")}${match(k+"4")}</div>${gr("F Jole","#ff5a4d","top:36px;left:9%;font-size:18px;transform:rotate(-6deg)")}${gr("For a bad trade<br>call Keaton Ass","#ff5a4d","top:calc(50% - 22px);left:5%;transform:rotate(-4deg)")}${gr("Kupp my Balls<br>wuz here","#ff5a4d","top:calc(50% + 18px);right:7%;transform:rotate(5deg)")}${gr("Here I sit, 5-9 and broken hearted","#ff5a4d","bottom:4px;left:12%;transform:rotate(-2deg)")}</div>
+  <div class="col"><h3>${names[1]}, Week 16</h3><div class="pair">${match(k+"3")}${match(k+"4")}</div>${gr("F Jole","#ff5a4d","--h:34px;top:36px;left:9%;font-size:18px;transform:rotate(-6deg)")}${gr("For a bad trade<br>call Keaton Ass","#ff5a4d","--h:-64px;top:calc(50% - 22px);left:5%;transform:rotate(-4deg)")}${gr("Kupp my Balls<br>wuz here","#ff5a4d","--h:46px;top:calc(50% + 18px);right:7%;transform:rotate(5deg)")}${gr("Here I sit, 5-9 and broken hearted","#ff5a4d","--h:-58px;bottom:12px;left:12%;transform:rotate(-2deg)")}</div>
   <div class="col"><h3>${names[2]}, Week 17</h3><div class="solo">${k=="L"?`<div class="loo2">${gr("#SENDRAVENHOME","#ff5a4d","top:-4%;left:34%;transform:rotate(-2deg)")}${gr("Where's<br>Pookie","#ff5a4d","top:12%;left:0;transform:rotate(-10deg)")}${gr("bumbletits<br>was here","#ff5a4d","top:74%;right:2%;font-size:3.7cqw;transform:rotate(6deg)")}${gr("Flush twice, loser","#1c1c1c","top:10.5%;left:42%;transform:rotate(-3deg)")}${gr("smells worse than<br>gabe's trades","#1c1c1c","top:20%;left:27%;transform:rotate(-4deg)")}${gr("I &lt;3 Sassy<br>Blonde","#c4161c","top:82%;left:38%;transform:rotate(-5deg)")}</div>`:""}${match(k+"F")}${who&&r.real?`<div class="end">${k=="W"?"League champion: ":"Toilet Bowl champion: "}${T[who][0]}</div>`:""}</div></div>`}
 
 // opening projections: seed -> [week 15, week 16, week 17], best lineup, ESPN
@@ -506,7 +507,7 @@ $("shade").onclick=$("closeslip").onclick=()=>sheet(false);
 addEventListener("keydown",e=>{if(e.key=="Escape")sheet(false)});
 for(const box of document.querySelectorAll(".rounds")){const br=$(box.dataset.for),bt=[...box.children],cols=()=>[...br.querySelectorAll(".col")];
   bt.forEach((b,i)=>b.onclick=()=>br.scrollTo({left:cols()[i].offsetLeft-cols()[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
-  br.addEventListener("scroll",()=>{const c=cols(),st=c[1].offsetLeft-c[0].offsetLeft,i=Math.min(2,Math.round(br.scrollLeft/st));bt.forEach((b,j)=>b.setAttribute("aria-pressed",j==i))},{passive:true})}
+  br.addEventListener("scroll",()=>{const c=cols(),st=c[1].offsetLeft-c[0].offsetLeft,i=Math.min(2,Math.round(br.scrollLeft/st));bt.forEach((b,j)=>b.setAttribute("aria-pressed",j==i));br.dataset.r=i},{passive:true})}
 view(false);
 const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sums()});eye.observe($("bets"));
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"),x=e.target.closest("button[data-x]");
