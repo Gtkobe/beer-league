@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Beer League playoffs</title>
-<meta name="claude:search" content="A fantasy football playoff site for A Really Big Beer League. It shows the winners bracket and a reverse losers bracket called the Toilet Bowl, where losing teams advance and the last one runs a beer mile. Visitors tap teams to pick winners, see live betting-style odds for the title and the beer mile and read a scouting report and trade report on all 12 teams; visitors place pretend beer buck bets on a slip; the commissioner enters scores and posts bets. On phones it works like an app, with a bottom tab bar, a bracket you swipe by round and a pull-up bet slip. The betting window has a black sportsbook layout with odds tiles and a bet slip on the right. The animated top scene shows a tap filling a beer mug trophy, a football kicked through the uprights and another flushed down a toilet. Illustrated with a grass field, a dive bar bathroom with a neon sign, graffiti and copper pipes, and a running track.">
+<meta name="claude:search" content="A fantasy football playoff site for A Really Big Beer League. It shows the winners bracket and a reverse losers bracket called the Toilet Bowl, where losing teams advance and the last one runs a beer mile. Visitors tap teams to pick winners, see live betting-style odds for the title and the beer mile and read a scouting report and trade report on all 12 teams; visitors place pretend straight bets and parlays on a slip and watch their odds move each week; the commissioner enters scores and posts bets. On phones it works like an app, with a bottom tab bar, a bracket you swipe by round and a pull-up bet slip. The betting window has a black sportsbook layout with odds tiles and a bet slip on the right. The animated top scene shows a tap filling a beer mug trophy, a football kicked through the uprights and another flushed down a toilet. Illustrated with a grass field, a dive bar bathroom with a neon sign, graffiti and copper pipes, and a running track.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="A Really Big Beer League playoffs">
 <meta property="og:description" content="Six teams play for the mug. Six play to not run a beer mile. Place your bets.">
@@ -213,16 +213,20 @@ button.t:hover{background:light-dark(#eef5ee,#22312a)}
 .slip>.tot{padding:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px;font-size:14px}.tot b{font-variant-numeric:tabular-nums;text-align:right}
 .slip .go{display:block;width:calc(100% - 32px);margin:14px 16px;min-height:50px;border:0;border-radius:6px;background:#5fdc3c;color:#071a02}.slip .go:disabled{background:#d5d5d5;color:#666;cursor:default}
 #bets #bmsg{margin:0 16px 14px;font-size:14px}#bets #bmsg:empty{display:none}
-#slipout{display:block;width:calc(100% - 32px);min-height:110px;margin:0 16px 16px;font:15px/1.4 Inter,Arial,sans-serif;padding:10px;border-radius:6px;border:1px solid #9a9a9a;background:#fff;color:#111}#slipout[hidden]{display:none}
+.slip>.ty{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:9px;background:#dcdcdc}.ty button{min-height:42px;border:0;border-radius:6px;background:none;font-weight:700;font-size:15px}.ty button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #0004}
+.leg{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:4px 8px;align-items:center;padding-bottom:6px;border-bottom:1px solid #ddd;margin-bottom:4px}
+.warn{grid-column:1/-1;font-size:14px;color:#8a2a1c;font-weight:600}
+#mine{margin:0 16px 18px}#mine h3{font-size:15px;margin:4px 0 2px;color:#111}#mine>small{font-size:13px;color:#555}
+.bl{list-style:none;margin:0;padding:0}.bl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;font-size:14px;line-height:1.3}.bl li+li{border-top:1px solid #8885}.bl b{font-variant-numeric:tabular-nums;text-align:right}.bl small{grid-column:1/-1;font-size:13px}.bl .lost>span{text-decoration:line-through;opacity:.7}
+#mine .bl b{color:#1c7a1c}#mine .bl small{color:#555}#mine .bl .lost b{color:#8a2a1c}.p .bl b{color:#5fdc3c}.p .bl .lost b{color:#ff8172}
+
 #desk textarea{display:block;width:100%;font:inherit;font-size:16px;padding:8px 10px;border:0;border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px}
 #chip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#5fdc3c;color:#071a02;font-weight:700;padding:12px 20px;border-radius:24px;box-shadow:0 4px 14px #0006;z-index:5;white-space:nowrap;text-decoration:none}#chip[hidden]{display:none}
 .o button{font:700 16px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:6px 4px;border:0;border-radius:4px;background:#262626;color:#5fdc3c}.o button:hover{background:#333}.o button[aria-pressed=true]{background:#5fdc3c;color:#071a02}
 @media(max-width:420px){.o button{font-size:15px}}
 @media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) clamp(290px,34%,370px)}.slip{position:sticky;top:14px}}
 </style>
-<section id="bets"><div class="in"><h2>The betting window</h2>
-<p class="sub">100 beer bucks each for the whole playoffs. Pretend money, real bragging rights.</p>
-<p class="sub" id="lock"></p>
+<section id="bets"><div class="in"><h2>The Betting Window</h2>
 <div class="two"><div>
 <div class="tabs" id="tabs"><button data-t="" aria-pressed="true">All odds</button><button data-t="W" aria-pressed="false">Champion</button><button data-t="L" aria-pressed="false">Beer mile</button><button data-t="B" aria-pressed="false">League bets</button></div>
 <div class="mk" data-m="W"><h3>League champion</h3><div class="tiles" id="tW"></div></div>
@@ -230,9 +234,9 @@ button.t:hover{background:light-dark(#eef5ee,#22312a)}
 <div class="mk" data-m="B"><h3>League bets</h3><div id="book"></div></div></div>
 <aside class="slip" aria-label="Bet slip"><header><span id="count">0</span>Bet slip<button id="closeslip" aria-label="Close bet slip">&times;</button></header>
 <label for="who">Who are you?<select id="who"></select></label>
-<div id="slip"></div><div class="tot"><span>Total bet</span><b id="tb"></b><span>Bucks left</span><b id="left"></b></div>
-<button class="btn go" id="place">Copy my slip</button><p id="bmsg" role="status"></p>
-<textarea id="slipout" aria-label="Your slip text" readonly hidden></textarea></aside></div>
+<div class="ty" id="ty"><button data-ty="S" aria-pressed="true">Straight</button><button data-ty="P" aria-pressed="false">Parlay</button></div>
+<div id="slip"></div>
+<button class="btn go" id="place">Place bet</button><p id="bmsg" role="status"></p><div id="mine"></div></aside></div>
 </div></section>
 
 <style>
@@ -324,9 +328,7 @@ body[data-tab=trades] #scouting>.in>:is(h2,p,.sc),body[data-tab=scouting] .tr{di
 <form id="form"><label class="f" for="game">Game<select id="game"></select></label>
 <label for="sa"><span id="la">Team</span><input id="sa" inputmode="decimal" autocomplete="off"></label><label for="sb"><span id="lb">Team</span><input id="sb" inputmode="decimal" autocomplete="off"></label>
 <div class="f row"><button class="btn" type="submit" id="live">Save score</button><button class="btn" type="button" id="final">Mark final</button><button class="btn" type="button" id="clear">Clear game</button></div></form>
-<form id="betform"><label class="f" for="paste">Post betting slips<textarea id="paste" rows="4" placeholder="Paste slips from the group chat. Several at once is fine."></textarea></label>
-<div class="f row"><button class="btn" type="submit">Post slips</button></div>
-<label for="rmwho">Remove someone's bets<select id="rmwho"></select></label><div class="row" style="align-self:end"><button class="btn" type="button" id="rm">Remove</button></div></form></details>
+<form id="betform"><label for="rmwho">Remove someone's bets<select id="rmwho"></select></label><div class="row" style="align-self:end"><button class="btn" type="button" id="rm">Remove</button></div></form></details>
 <p id="msg" role="status"></p><p>A Really Big Beer League, 2026 season.</p></div></footer>
 
 <script>
@@ -354,8 +356,9 @@ let S={},P={},db=null;
 // on GitHub Pages: scores and projections come from data.json in the repo, bets from the league's Firebase.
 // closes = when betting locks for the week. Everywhere else the page uses the Claude database.
 const LIVE=location.hostname.endsWith("github.io"),BETS="https://arbbl-a81aa-default-rtdb.firebaseio.com/polls/playoffs26bets";
-let closes=null,sync=async()=>{};
-const shut=()=>closes!==null&&Date.now()>=closes;
+// betting locks at closes and reopens at opens, but only once every game in needs is final
+let closes=null,opens=null,needs=[],sync=async()=>{};
+const shut=()=>closes!==null&&Date.now()>=closes&&!(opens!==null&&Date.now()>=opens&&needs.every(id=>res(id,false)));
 try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 const num=v=>typeof v=="number"&&isFinite(v)?v:null;
@@ -396,8 +399,9 @@ function bracket(k,top,bot,names){
 // opening projections: seed -> [week 15, week 16, week 17], best lineup, ESPN
 const OPEN={asOf:"Dec 15",p:{1:[135.6,126.4,130.4],2:[135.3,137,140.1],3:[129.4,136.2,132.6],4:[118.7,120.3,120.9],5:[118.9,119.1,124.1],6:[121.7,119.5,127.8],7:[111,121.5,126.7],8:[113.8,117.9,115.6],9:[121.4,106.2,119.6],10:[124.8,126.8,117],11:[126.7,121,120.4],12:[123.3,123.6,113.4]}};
 let M=OPEN,B={},boss=false;const now={W:{},L:{}};
-const SK="rbbl26slip";let slip={who:"",b:[],id:""};
-try{const x=JSON.parse(localStorage.getItem(SK));if(x&&Array.isArray(x.b))slip=x}catch{}
+// slip: one pick per playoff (W champion, L beer mile), a stake for each straight bet and one for the parlay
+const SK="rbbl26slip2";let slip={who:"",pick:{W:0,L:0},st:{W:25,L:25,P:25},ty:"S"};
+try{const x=JSON.parse(localStorage.getItem(SK));if(x?.pick&&x.st)slip=x}catch{}
 // expected score is 70% projection, 30% season average; one team's week swings about 22 points
 const mean=(n,w,m)=>.7*(num(m.p?.[n]?.[w])??OPEN.p[n][w])+.3*T[n][3]/14;
 const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)*.3989423*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
@@ -414,8 +418,8 @@ const line=p=>fmt(ml(p));
 function board(k,seeds){
   const d=now[k]=dist(k+"F",M,true),o=dist(k+"F",OPEN,false);
   $("odds"+k).innerHTML=seeds.sort((a,b)=>(d[b]||0)-(d[a]||0)||a-b).map(n=>{
-    const p=d[n]||0,was=line(o[n]),cur=p>0&&p<1?line(p):"",bk=Object.values(B).filter(x=>x.b.some(y=>y.k==k&&y.n==n)).length;
-    return`<div class="o${p?"":" done"}">${badge(n)}<span><b>${T[n][0]}</b><small>${T[n][1]}${cur!=was?", opened "+was:""}${bk?`, ${bk} ${bk==1?"backer":"backers"}`:""}</small></span><em>${p>0&&p<1?(p*100).toFixed(p<.01?1:0)+"%":""}</em>${cur?`<button data-k="${k}" data-b="${n}" aria-pressed="${slip.b.some(x=>x.k==k&&x.n==n)}" aria-label="Bet on ${T[n][0]} ${k=="W"?"to win the league":"to run the beer mile"} at ${cur}">${cur}</button>`:`<strong>${p?(k=="W"?"Champ":"Running"):(k=="W"?"Out":"Safe")}</strong>`}</div>`}).join("")}
+    const p=d[n]||0,was=line(o[n]),cur=p>0&&p<1?line(p):"",bk=Object.values(B).filter(x=>x.b.some(y=>state(y)!="lost"&&y.legs.some(l=>l.k==k&&l.n==n))).length;
+    return`<div class="o${p?"":" done"}">${badge(n)}<span><b>${T[n][0]}</b><small>${T[n][1]}${cur!=was?", opened "+was:""}${bk?`, ${bk} ${bk==1?"backer":"backers"}`:""}</small></span><em>${p>0&&p<1?(p*100).toFixed(p<.01?1:0)+"%":""}</em>${cur?`<button data-k="${k}" data-b="${n}" aria-pressed="${slip.pick[k]==n}" aria-label="Bet on ${T[n][0]} ${k=="W"?"to win the league":"to run the beer mile"} at ${cur}">${cur}</button>`:`<strong>${p?(k=="W"?"Champ":"Running"):(k=="W"?"Out":"Safe")}</strong>`}</div>`}).join("")}
 
 function draw(){
   $("reset").hidden=!Object.keys(P).length;
@@ -432,40 +436,61 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-g]")
 $("reset").onclick=()=>{P={};keep();draw()};
 const say=t=>{$("msg").textContent=t};
 
-// betting. slip code: [BBL bettorSeed W2x60 L8x40 id], priced when the commissioner posts it
-const open=(k,n)=>{const p=now[k][n]||0;return p>0&&p<1};
-const what=x=>T[x.n][0]+(x.k=="W"?" to win it all":" to run the mile");
-const win=(s,o)=>Math.round(s*(o>0?o/100:100/-o));
-const spent=w=>(B[w]?.b||[]).reduce((a,x)=>a+x.s,0);
+// betting. A stored bet is {legs:[{k,n,o}],s,o,at}: 1 leg is a straight bet, 2 legs a parlay. o is the American line when placed.
+const prob=l=>now[l.k][l.n]||0;
+const open=(k,n)=>{const p=prob({k,n});return p>0&&p<1};
+const what=l=>T[l.n][0]+(l.k=="W"?" to win it all":" to run the mile");
+const dec=o=>o>0?1+o/100:1+100/-o;
+const am=d=>d>=2?Math.round((d-1)*100):-Math.round(100/(d-1));
+// a parlay pays the decimal odds of its legs multiplied together
+const combo=lines=>lines.length==1?lines[0]:am(lines.reduce((a,o)=>a*dec(o),1));
+const pays=(s,o)=>Math.round(s*dec(o));
+const state=b=>b.legs.some(l=>!prob(l))?"lost":b.legs.every(l=>prob(l)==1)?"won":"open";
 const person=n=>T[n][1]+" ("+T[n][0]+")";
-const okBet=x=>x&&(x.k=="W"?x.n>=1&&x.n<=6:x.k=="L"&&x.n>=7&&x.n<=12)&&Number.isInteger(x.n)&&Number.isInteger(x.s)&&x.s>0;
-function keepSlip(){slip.id=Math.random().toString(36).slice(2,6).padEnd(4,"0");try{localStorage.setItem(SK,JSON.stringify(slip))}catch{}$("slipout").hidden=true}
-function toggle(k,n){const i=slip.b.findIndex(x=>x.k==k&&x.n==n);
-  if(i>=0)slip.b.splice(i,1);else{if(k=="L"&&n==slip.who)return bsay("You can't bet on yourself to run the mile. Nice try.");
-    const free=100-(slip.who?spent(slip.who):0)-slip.b.reduce((a,x)=>a+x.s,0);slip.b.push({k,n,s:Math.max(1,Math.min(25,free))})}
-  bsay("");keepSlip();draw()}
+const LEG={W:"League champion",L:"To run the beer mile"},SIDE={W:"champion",L:"beer mile"};
+const okLeg=l=>l&&(l.k=="W"?l.n>=1&&l.n<=6:l.k=="L"&&l.n>=7&&l.n<=12)&&Number.isInteger(l.n)&&num(l.o)!==null&&Math.abs(l.o)>=100;
+const okBet=b=>b&&Array.isArray(b.legs)&&(b.legs.length==1||b.legs.length==2&&b.legs[0]?.k!=b.legs[1]?.k)&&b.legs.every(okLeg)&&Number.isInteger(b.s)&&b.s>=1&&b.s<=100&&num(b.o)!==null&&Math.abs(b.o)>=100;
+// limits: one champion straight, one beer mile straight, one parlay. A lost bet frees its spot.
+const riding=(w,kind)=>(B[w]?.b||[]).some(b=>state(b)!="lost"&&(kind=="P"?b.legs.length==2:b.legs.length==1&&b.legs[0].k==kind));
+const picks=()=>["W","L"].filter(k=>slip.pick[k]);
+const price=kind=>{const ks=kind=="P"?["W","L"]:[kind];return ks.every(k=>slip.pick[k]&&open(k,slip.pick[k]))?combo(ks.map(k=>ml(now[k][slip.pick[k]]))):null};
+const lockText=()=>opens!==null&&Date.now()<opens?"Betting is locked until "+new Date(opens).toLocaleString("en-US",{weekday:"long"})+" morning.":"Betting is locked until this week's results are in.";
+function keepSlip(){try{localStorage.setItem(SK,JSON.stringify(slip))}catch{}}
+function toggle(k,n){
+  if(k=="L"&&n==slip.who)return bsay("You can't bet on yourself to run the mile. Nice try.");
+  slip.pick[k]=slip.pick[k]==n?0:n;bsay("");keepSlip();draw()}
 const bsay=t=>{$("bmsg").textContent=t};
+const betRow=b=>{const st=state(b),o=st=="open"?combo(b.legs.map(l=>prob(l)==1?null:ml(prob(l))).filter(x=>x!==null)):null,pc=b.legs.reduce((a,l)=>a*prob(l),1)*100;
+  return`<li class="${st}"><span>${b.legs.length==2?"Parlay: ":""}${b.legs.map(what).join(" + ")}</span><b>${st=="won"?"Won "+(pays(b.s,b.o)-b.s):st=="lost"?"Lost":fmt(b.o)}</b><small>${st=="open"?`${b.s} to pay ${pays(b.s,b.o)}. ${o==b.o?"Line hasn't moved":"Now "+fmt(o)}, ${pc<1?pc.toFixed(1):Math.round(pc)}% chance.`:`${b.s} at ${fmt(b.o)}.`}</small></li>`};
+const stake=(k,label)=>`<div class="st"><label>Bet<input id="stake${k}" data-i="${k}" inputmode="numeric" value="${+slip.st[k]||""}" aria-label="Beer bucks on ${label}"></label><span>To pay<b data-w="${k}"></b></span></div><div class="qk">${[10,25,50,100].map(v=>`<button data-q="${k}" data-v="${v}">${v}</button>`).join("")}</div>`;
+const legHead=k=>{const l={k,n:slip.pick[k]};return`<span><b>${T[l.n][0]}</b><small>${LEG[k]}</small></span><strong>${open(k,l.n)?fmt(ml(prob(l))):"Closed"}</strong><button data-x="${k}" aria-label="Remove ${what(l)}">&times;</button>`};
+function slipHTML(){const ks=picks(),used=kind=>slip.who&&riding(slip.who,kind);
+  if(!ks.length)return`<div class="empty"><b>Your picks will show up here</b>${slip.ty=="P"?"Pick a champion and a beer miler to build a parlay.":"Tap any odds to add a bet."}</div>`;
+  if(slip.ty=="S")return ks.map(k=>`<div class="b">${legHead(k)}${used(k)?`<span class="warn">You already have a ${SIDE[k]} bet riding. If it loses, you can add another.</span>`:stake(k,T[slip.pick[k]][0])}</div>`).join("");
+  return`<div class="b">${ks.map(k=>`<div class="leg">${legHead(k)}</div>`).join("")}${used("P")?`<span class="warn">You already have a parlay riding. If it loses, you can add another.</span>`:ks.length==2?`<span><b>2-leg parlay</b><small>Both have to hit</small></span><strong>${price("P")===null?"Closed":fmt(price("P"))}</strong><i></i>${stake("P","the parlay")}`:`<span class="warn" style="color:#555">Add a ${SIDE[ks[0]=="W"?"L":"W"]} pick to finish the parlay.</span>`}</div>`}
 function drawBets(){
   const a=document.activeElement;
   if(a!=$("who"))$("who").innerHTML=`<option value="">Pick your name</option>`+Object.keys(T).map(n=>`<option value="${n}"${n==slip.who?" selected":""}>${person(n)}</option>`).join("");
   for(const[k,l]of[["W",[1,2,3,4,5,6]],["L",[7,8,9,10,11,12]]])$("t"+k).innerHTML=l.sort((x,y)=>(now[k][y]||0)-(now[k][x]||0)||x-y).map(n=>{const ok=open(k,n),p=now[k][n]||0;
-    return`<button data-k="${k}" data-b="${n}" ${ok?`aria-pressed="${slip.b.some(x=>x.k==k&&x.n==n)}"`:"disabled"}>${badge(n)}<span>${T[n][0].replace("MonanG","Monan&shy;G")}<b>${ok?fmt(ml(p)):p?(k=="W"?"Champion":"Running"):(k=="W"?"Out":"Safe")}</b></span></button>`}).join("");
-  if(!$("slip").contains(a)||a.tagName!="INPUT")$("slip").innerHTML=slip.b.map((x,i)=>`<div class="b"><span><b>${T[x.n][0]}</b><small>${x.k=="W"?"League champion":"To run the beer mile"}</small></span><strong data-l="${i}"></strong><button data-x="${i}" aria-label="Remove ${what(x)}">&times;</button><div class="st"><label>Bet<input id="stake${i}" data-i="${i}" inputmode="numeric" value="${+x.s||""}" aria-label="Beer bucks on ${what(x)}"></label><span>To pay<b data-w="${i}"></b></span></div><div class="qk">${[5,10,25].map(v=>`<button data-q="${i}" data-v="${v}">${v}</button>`).join("")}<button data-q="${i}" data-v="max">Max</button></div></div>`).join("")||`<div class="empty"><b>Your picks will show up here</b>Tap any odds to add a bet.</div>`;
+    return`<button data-k="${k}" data-b="${n}" ${ok?`aria-pressed="${slip.pick[k]==n}"`:"disabled"}>${badge(n)}<span>${T[n][0].replace("MonanG","Monan&shy;G")}<b>${ok?fmt(ml(p)):p?(k=="W"?"Champion":"Running"):(k=="W"?"Out":"Safe")}</b></span></button>`}).join("");
+  if(!$("slip").contains(a)||a.tagName!="INPUT")$("slip").innerHTML=slipHTML();
+  for(const b of $("ty").children){b.setAttribute("aria-pressed",b.dataset.ty==slip.ty);if(b.dataset.ty=="P")b.textContent="Parlay"+(price("P")===null?"":" "+fmt(price("P")))}
   sums();
-  const rows=Object.entries(B).map(([w,d])=>{let cash=100;const li=d.b.map(x=>{
-      const f=res(x.k+"F",false),hit=f&&(x.k=="W"?f.win:f.lose)==x.n,p=now[x.k][x.n]||0,dead=p===0;cash-=x.s;if(hit)cash+=x.s+win(x.s,x.o);
-      return`<li>${x.s} on ${what(x)} <em>${fmt(x.o)}</em>, ${hit?"won "+win(x.s,x.o):dead?"lost":"wins "+win(x.s,x.o)}</li>`}).join("");
-    return{cash,h:`<div class="p"><span><b>${T[w][1]}</b> <small>${T[w][0]}</small></span><strong>${cash} left</strong><ul>${li}</ul></div>`}}).sort((a,b)=>b.cash-a.cash);
+  const mine=slip.who&&B[slip.who]?.b||[];
+  if(slip.who){const left=["W","L"].filter(k=>!riding(slip.who,k)).map(k=>SIDE[k]+" straight").concat(riding(slip.who,"P")?[]:["parlay"]);
+    $("mine").innerHTML=`<h3>Your bets</h3>${mine.length?`<ul class="bl">${mine.map(betRow).join("")}</ul>`:""}<small>${left.length?"Still open: "+left.join(", ")+".":"All three bets are in."}</small>`}else $("mine").innerHTML="";
+  const rows=Object.entries(B).filter(x=>x[1].b.length).map(([w,d])=>{const won=d.b.reduce((a,b)=>a+(state(b)=="won"?pays(b.s,b.o)-b.s:0),0),live=d.b.filter(b=>state(b)=="open").length;
+    return{won,live,h:`<div class="p"><span><b>${T[w][1]}</b> <small>${T[w][0]}</small></span><strong>${won?"Won "+won:live?live+" alive":"Busted"}</strong><ul class="bl">${d.b.map(betRow).join("")}</ul></div>`}}).sort((a,b)=>b.won-a.won||b.live-a.live);
   $("book").innerHTML=rows.map(x=>x.h).join("")||`<p class="none">No bets posted yet. Be the first.</p>`;
-  $("rmwho").innerHTML=Object.keys(B).map(w=>`<option value="${w}">${T[w][1]}</option>`).join("")||`<option value="">No bets yet</option>`;
-  $("place").textContent=boss?"Post my bets":"Copy my slip"}
+  $("rmwho").innerHTML=Object.keys(B).map(w=>`<option value="${w}">${T[w][1]}</option>`).join("")||`<option value="">No bets yet</option>`}
+// the bets the Place button would post right now
+const ready=()=>(slip.ty=="P"?["P"]:picks()).filter(k=>price(k)!==null&&!(slip.who&&riding(slip.who,k)));
 function sums(){
-  let t=0;slip.b.forEach((x,i)=>{const s=x.s||0,ok=open(x.k,x.n),o=ok?ml(now[x.k][x.n]):0;t+=s;const e=document.querySelector(`[data-w="${i}"]`),l=document.querySelector(`[data-l="${i}"]`);if(e)e.textContent=ok?s+win(s,o):0;if(l)l.textContent=ok?fmt(o):"Closed"});
-  const left=100-(slip.who?spent(slip.who):0)-t;
-  $("count").textContent=slip.b.length;$("tb").textContent=t;$("left").textContent=left<0?-left+" over":left;
-  $("place").disabled=left<0||!slip.b.length||shut();
-  $("lock").textContent=closes===null?"":shut()?"Betting is closed until this week's results are posted.":"Betting closes "+new Date(closes).toLocaleString("en-US",{weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})+".";
-  $("chip").textContent=`Your slip: ${slip.b.length} ${slip.b.length==1?"bet":"bets"}`;$("chip").hidden=!slip.b.length||(seen&&!phone.matches)}
+  for(const e of document.querySelectorAll("[data-w]")){const o=price(e.dataset.w);e.textContent=o===null?0:pays(slip.st[e.dataset.w]||0,o)}
+  const n=ready().length,c=picks().length;$("count").textContent=c;
+  $("place").disabled=!n||shut();$("place").textContent=shut()?"Betting is locked":slip.ty=="P"?"Place parlay":n>1?"Place "+n+" bets":"Place bet";
+  if(shut()&&!$("bmsg").textContent)bsay(lockText());else if(!shut()&&/^Betting is locked/.test($("bmsg").textContent))bsay("");
+  $("chip").textContent=`Your slip: ${c} ${c==1?"pick":"picks"}`;$("chip").hidden=!c||(seen&&!phone.matches)}
 let seen=false;
 // phones: one section at a time behind a bottom tab bar, and the bet slip opens as a sheet
 const VIEW={winners:"winners",toilet:"toilet",mile:"toilet",bets:"bets",scouting:"scouting",trades:"trades"};
@@ -484,38 +509,27 @@ view(false);
 const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sums()});eye.observe($("bets"));
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"),x=e.target.closest("button[data-x]");
   if(b){const q=(b.closest(".tiles")?".tiles ":".o ")+`[data-k="${b.dataset.k}"][data-b="${b.dataset.b}"]`;toggle(b.dataset.k,+b.dataset.b);document.querySelector(q)?.focus({preventScroll:true})}
-  if(x){slip.b.splice(+x.dataset.x,1);keepSlip();draw()}
-  const q=e.target.closest("button[data-q]");if(q){const i=+q.dataset.q,rest=slip.b.reduce((a,y,j)=>a+(j==i?0:y.s||0),0),free=100-(slip.who?spent(slip.who):0)-rest;
-    slip.b[i].s=Math.max(1,q.dataset.v=="max"?free:+q.dataset.v);$("stake"+i).value=slip.b[i].s;keepSlip();sums()}});
-$("who").onchange=e=>{slip.who=e.target.value;const n=slip.b.length;slip.b=slip.b.filter(x=>!(x.k=="L"&&x.n==slip.who));bsay(slip.b.length<n?"Took off the bet on yourself to run the mile. That one is not allowed.":"");e.target.blur();keepSlip();draw()};
+  if(x){slip.pick[x.dataset.x]=0;bsay("");keepSlip();draw()}
+  const q=e.target.closest("button[data-q]");if(q){const k=q.dataset.q;slip.st[k]=+q.dataset.v;$("stake"+k).value=slip.st[k];keepSlip();sums()}
+  const t=e.target.closest("button[data-ty]");if(t){slip.ty=t.dataset.ty;bsay("");keepSlip();drawBets()}});
+$("who").onchange=e=>{slip.who=e.target.value;const self=slip.who&&slip.pick.L==slip.who;if(self)slip.pick.L=0;bsay(self?"Took off the bet on yourself to run the mile. That one is not allowed.":"");e.target.blur();keepSlip();draw()};
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("tabs").children)x.setAttribute("aria-pressed",x==b);for(const m of document.querySelectorAll(".mk"))m.hidden=!!b.dataset.t&&m.dataset.m!=b.dataset.t};
-$("slip").oninput=e=>{const i=e.target.dataset.i;if(i==null)return;slip.b[i].s=/^\d+$/.test(e.target.value.trim())?+e.target.value:0;keepSlip();sums()};
+$("slip").oninput=e=>{const k=e.target.dataset.i;if(!k)return;slip.st[k]=/^\d+$/.test(e.target.value.trim())?+e.target.value:0;keepSlip();sums()};
 $("place").onclick=async()=>{
   if(!slip.who)return bsay("Pick your name first.");
-  if(slip.b.some(x=>!(x.s>0)))return bsay("Every bet needs a whole number of beer bucks.");
-  if(shut())return bsay("Betting is closed until this week's results are posted.");
-  if(slip.b.some(x=>!open(x.k,x.n)))return bsay("One of those bets is already decided. Remove it first.");
-  const code=`[BBL ${slip.who} ${slip.b.map(x=>x.k+x.n+"x"+x.s).join(" ")} ${slip.id}]`;
-  if(boss){$("place").disabled=true;const out=await post(code);bsay(out.msg);if(out.n){slip.b=[];keepSlip();draw()}else sums();return}
-  const text=`${T[slip.who][1]}'s bets: ${slip.b.map(x=>x.s+" on "+what(x)).join(", ")} ${code}`;
-  $("slipout").value=text;$("slipout").hidden=false;
-  try{await navigator.clipboard.writeText(text);bsay("Copied. Paste it in the group chat. Your odds lock when the commissioner posts it.")}
-  catch{$("slipout").select();bsay("Copy the text below and send it to the group chat. Your odds lock when the commissioner posts it.")}};
-async function post(text){
-  if(!db)return{n:0,msg:"The betting board is not connected in this view. Open the page signed in to Claude."};
-  const out=[];let n=0;if(LIVE)try{await sync()}catch{return{n:0,msg:"Could not reach the betting board. Try again in a second."}}
-  for(const m of text.matchAll(/\[BBL (\d{1,2})((?: [WL]\d{1,2}x\d{1,3})+) ([a-z0-9]{4})\]/g)){
-    const w=+m[1],id=m[3];if(!T[w]){out.push("One slip has an unknown name.");continue}
-    const nb=m[2].trim().split(" ").map(x=>({k:x[0],n:+x.slice(1).split("x")[0],s:+x.split("x")[1]})),who=T[w][1];
-    const old=B[w]||{b:[],ids:[]};
-    if(old.ids.includes(id)){out.push(who+": already posted.");continue}
-    if(!nb.every(okBet)||nb.some(x=>!open(x.k,x.n))){out.push(who+": has a bet that is already decided or not valid.");continue}
-    if(nb.some(x=>x.k=="L"&&x.n==w)){out.push(who+": can't bet on themselves to run the mile.");continue}
-    const sum=spent(w)+nb.reduce((a,x)=>a+x.s,0);if(sum>100){out.push(who+": goes "+(sum-100)+" over the 100 limit.");continue}
-    const doc={b:[...old.b,...nb.map(x=>({...x,o:ml(now[x.k][x.n])}))],ids:[...old.ids,id]};
-    try{await db.doc("bets/"+w).set(doc);B[w]=doc;n++;out.push(who+": posted.")}catch{out.push(who+(LIVE?": could not save. Try again in a second.":": could not save. Only the commissioner can post bets."))}}
-  draw();return{n,msg:out.join(" ")||"No slips found in that text."}}
-$("betform").onsubmit=async e=>{e.preventDefault();say("Saving.");const o=await post($("paste").value);say(o.msg);if(o.n)$("paste").value=""};
+  if(!db||!boss)return bsay("Betting is not connected here. Use the live site.");
+  const w=+slip.who;$("place").disabled=true;
+  try{await sync()}catch{bsay("Could not reach the betting board. Try again in a second.");return sums()}
+  if(shut()){bsay(lockText());return sums()}
+  const kinds=ready();
+  if(!kinds.length){bsay("That spot is already taken.");draw();return}
+  if(kinds.some(k=>!(slip.st[k]>=1&&slip.st[k]<=100))){bsay("Each bet has to be between 1 and 100.");return sums()}
+  if(kinds.some(k=>k!="W"&&slip.pick.L==w)){bsay("You can't bet on yourself to run the mile. Nice try.");return sums()}
+  const add=kinds.map(k=>({legs:(k=="P"?["W","L"]:[k]).map(m=>({k:m,n:+slip.pick[m],o:ml(now[m][slip.pick[m]])})),s:slip.st[k],o:price(k),at:Date.now()}));
+  const doc={b:[...(B[w]?.b||[]),...add]};
+  try{await db.doc("bets/"+w).set(doc);B[w]=doc;if(kinds[0]=="P")slip.pick={W:0,L:0};else for(const k of kinds)slip.pick[k]=0;keepSlip();draw();
+    bsay(kinds[0]=="P"?"Parlay is in. Good luck.":add.length>1?"Both bets are in. Good luck.":"Bet is in. Good luck.")}
+  catch{bsay("Could not save your bet. Try again in a second.");sums()}};
 $("rm").onclick=()=>{const w=$("rmwho").value;if(w)write(()=>db.doc("bets/"+w).delete(),T[w][1]+"'s bets are removed.")};
 
 // commissioner desk
@@ -550,7 +564,7 @@ $("deals").innerHTML=D.map(([when,post,pics,bad,sd,v])=>{const tot=sd.map(x=>x[1
   <div class="an"><div class="fk">${badge(bad)}<div><small>Loser of the trade</small><b>${T[bad][0]}</b></div></div><p>${v}</p>${sd.map(([n,pl],i)=>`<div class="sd${tot[i]==m?" up":""}"><h4><span>${T[n][0]} got</span><span>${tot[i].toFixed(1)}</span></h4><div><i style="width:${tot[i]/m*100}%"></i></div><ul>${pl.map(p=>`<li><span>${p[0]}</span><span>${p[1]?p[1].toFixed(1):"Never started"}</span></li>`).join("")}</ul></div>`).join("")}</div></article>`}).join("");
 $("cans").innerHTML=[0,1,2,3].map(i=>`<g transform="translate(${134+i*76} 122)"><ellipse cx="32" cy="112" rx="30" ry="7" opacity=".25"/><path d="M6 10 12 2h40l6 8v94l-6 8H12l-6-8z" fill="#dfe6ea"/><path d="M6 22h52v70H6z" fill="#f7b733"/><path d="M42 2h10l6 8v94l-6 8H42z" opacity=".16"/><ellipse cx="32" cy="4" rx="20" ry="4" fill="#aab6bd"/><text x="32" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#16231b">Lap</text><text x="32" y="82" text-anchor="middle" font-size="28" font-family="Alfa Slab One,Georgia,serif" fill="#16231b">${i+1}</text></g>`).join("");
 draw();games();fill();
-const cleanBets=x=>({b:x.b.filter(y=>okBet(y)&&num(y.o)!==null).map(y=>({k:y.k,n:y.n,s:y.s,o:y.o})),ids:Array.isArray(x.ids)?x.ids.map(String):[]});
+const cleanBets=x=>({b:x.b.filter(okBet).map(y=>({legs:y.legs.map(l=>({k:l.k,n:l.n,o:l.o})),s:y.s,o:y.o,at:num(y.at)||0}))});
 if(LIVE){
   boss=true;$("desk").hidden=true;document.body.classList.add("live");
   const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error(r.status);return r.json()};
@@ -558,7 +572,7 @@ if(LIVE){
   let last="";
   sync=async()=>{const x=await get(BETS+".json")||{},k=JSON.stringify(x);if(k==last)return;last=k;B={};
     for(const[i,v]of Object.entries(x)){const w=i.slice(1);if(T[w]&&Array.isArray(v?.b))B[w]=cleanBets(v)}draw()};
-  const load=async()=>{try{const d=await get("data.json");S=d.scores||{};if(d.projections)M=d.projections;closes=d.closes?Date.parse(d.closes):null;draw()}catch{}
+  const load=async()=>{try{const d=await get("data.json");S=d.scores||{};if(d.projections)M=d.projections;closes=d.closes?Date.parse(d.closes):null;opens=d.opens?Date.parse(d.opens):null;needs=(d.needs||[]).filter(id=>G[id]);draw()}catch{}
     try{await sync()}catch{bsay("The betting board could not load. Refresh to try again.")}};
   load();setInterval(()=>{if(!document.hidden)load()},30000)}
 else (async()=>{try{const u=await window.claude?.use?.("user");boss=!!(await u?.canEdit());drawBets()}catch{}})();
