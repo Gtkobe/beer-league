@@ -123,13 +123,14 @@ button{cursor:pointer}
 .tp li:first-child{flex:0 0 62px;border:0;padding:0;background:none;margin-right:-22px}.tp li:first-child svg{display:block;height:100%;min-height:78px;width:62px;overflow:visible}.tp li:nth-child(2){padding-left:34px;border:0}
 .tp li:last-child{clip-path:polygon(0 0,97% 0,100% 12%,96% 25%,100% 38%,96% 52%,100% 66%,96% 80%,99% 100%,0 100%)}
 .gr{font-family:"Permanent Marker","Comic Sans MS",cursive;line-height:1.15;font-size:13px;position:absolute;pointer-events:none;opacity:.82;text-align:center}
-#bl .col{position:relative}
+#bl .col{position:relative}.wl{position:relative}#bl{position:relative}
+.tags{position:absolute;inset:0;pointer-events:none;font:12.5px/1.15 "Permanent Marker","Comic Sans MS",cursive;color:#ff5a4d;opacity:.8;text-align:center}.tags span{position:absolute;white-space:nowrap}
+.g1{left:37%;top:34px;font-size:17px;rotate:-5deg}.g2{left:36%;top:46%;rotate:-4deg}.g3{left:54%;top:52%;rotate:5deg}.g4{left:42%;bottom:8px;rotate:-2deg}.g5{left:5%;top:25.5%;rotate:-1deg}.g6{left:14%;top:76%;rotate:1deg}.g7{right:8px;top:24%;rotate:7deg}.g8{right:8px;top:82%;rotate:-5deg}
 #toilet .br h3{color:#fff}#bl .m{z-index:1}
 
 #bl .solo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:440px;position:relative;}
 .loo2{position:absolute;inset:0;margin:auto;width:min(100%,350px);aspect-ratio:300/440;container-type:inline-size;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440'><ellipse cx='150' cy='430' rx='120' ry='9' fill='black' opacity='.18'/><rect x='55' y='16' width='190' height='124' rx='16' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><rect x='50' y='8' width='200' height='22' rx='10' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><rect x='72' y='44' width='42' height='10' rx='4' fill='rgb(147,169,181)'/><path d='M72 250Q80 340 112 360L102 428H198L188 360Q220 340 228 250Z' fill='rgb(226,236,241)' stroke='rgb(183,201,211)' stroke-width='4'/><ellipse cx='150' cy='220' rx='146' ry='86' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><ellipse cx='150' cy='226' rx='118' ry='64' fill='rgb(47,159,198)'/></svg>") 0 0/100% 100% no-repeat}.loo2 .gr{font-size:4cqw;line-height:1.1}
 @media(min-width:960px){.loo2{width:min(100%,315px);inset:34px 0 0}}
-@media(min-width:680px) and (max-width:959px){#bl .col:nth-child(2) .gr:not(:nth-of-type(1)){font-size:12px}}
 #bl .solo .m{width:82%}
 #bl .solo .end{background:var(--card);padding:6px 12px;border-radius:8px;text-align:center}
 .bar{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end}
@@ -183,7 +184,8 @@ button.t:hover{background:light-dark(#eef5ee,#22312a)}
 <h2 class="neon"><span>The <i>Toilet</i> Bowl</span><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M8 3h22a2 2 0 0 1 2 2v16H6V5a2 2 0 0 1 2-2zM12 9h6M3 25h38c0 9-6 15-14 16l2 8H13l2-8C8 40 3 34 3 25zM9 25q13 7 26 0"/></svg></h2>
 <ul class="tp"><li aria-hidden="true"><svg viewBox="0 0 62 78" preserveAspectRatio="none"><path d="M20 0h30v78H20z" fill="#e9e6da"/><ellipse cx="20" cy="39" rx="19" ry="39" fill="#fbfaf5"/><ellipse cx="20" cy="39" rx="13" ry="28" fill="none" stroke="#d8d4c4" stroke-width="1.500"/><ellipse cx="20" cy="39" rx="6.500" ry="14" fill="#8a5a36"/></svg></li><li><b>Win</b>You're safe. Done for the year.</li><li><b>Lose</b>You keep going.</li><li><b>Lose them all</b>You run the beer mile.</li></ul>
 <div class="rounds" data-for="bl"><button aria-pressed="true">Round 1<small>Week 15</small></button><button aria-pressed="false">Round 2<small>Week 16</small></button><button aria-pressed="false">Toilet Bowl<small>Week 17</small></button></div>
-<div class="br" id="bl"></div>
+<div class="wl"><div class="tags" aria-hidden="true"><span class="g1">F Jole</span><span class="g2">For a bad trade<br>call Keaton Ass</span><span class="g3">Kupp my Balls<br>wuz here</span><span class="g4">Here I sit, 5-9 and<br>broken hearted</span><span class="g5">smells worse than gabe's trades</span><span class="g6">bumbletits was here</span><span class="g7">Where's<br>Pookie</span><span class="g8">#SENDRAVENHOME</span></div>
+<div class="br" id="bl"></div></div>
 <div class="odds"><div class="mkt"><h3 class="loo">Beer Mile Odds<svg viewBox="0 0 40 44" aria-hidden="true"><rect x="6" y="2" width="22" height="16" rx="3" fill="#fff"/><rect x="10" y="6" width="7" height="2.5" rx="1" fill="#93a9b5"/><ellipse cx="20" cy="22" rx="18" ry="6" fill="#fff"/><ellipse cx="20" cy="22" rx="13" ry="3.5" fill="#2f9fc6"/><path d="M5 24q2 10 9 13l-2 6h16l-2-6q7-3 9-13z" fill="#dfe8ee"/></svg></h3><div class="board" id="oddsL"></div></div></div>
 </div></section>
 
@@ -302,11 +304,11 @@ body[data-tab=trades] #scouting>.in>:is(h2,p,.sc),body[data-tab=scouting] .tr{di
 #winners>.in{padding:22px 16px 0}.ez{position:static;width:auto;height:40px}.ez span{writing-mode:horizontal-tb;transform:none;font-size:clamp(15px,5vw,21px)}
 #toilet{padding-bottom:30px}.neon{font-size:clamp(34px,10.4vw,44px)}.tp{margin-top:18px}.tp li{padding:9px 8px;font-size:14px;line-height:1.2}.tp li b{font-size:16px;line-height:1.1;margin-bottom:2px}.tp li:first-child{flex-basis:44px;margin-right:-16px}.tp li:first-child svg{width:44px}.tp li:nth-child(2){padding-left:21px}.bar{gap:10px}.bar p,#toilet>.in>p{font-size:16px;line-height:1.4}
 .rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:18px;padding:4px;border-radius:12px;background:#0b0d0cd9}
-.rounds button{min-height:48px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;font-size:15px;line-height:1.15}#bl .gr{transition:translate .55s .2s cubic-bezier(.2,.9,.3,1.1),opacity .4s .25s}#bl:not([data-r="1"]) .col:nth-child(2) .gr{translate:0 var(--h)}#bl:not([data-r="2"]) .loo2 .gr{opacity:0}
-.rounds small{display:block;font-size:13px;font-weight:500;opacity:.8}.rounds button[aria-pressed=true]{background:#fff;color:#16231b}
+.rounds button{min-height:48px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;font-size:15px;line-height:1.15}.rounds small{display:block;font-size:13px;font-weight:500;opacity:.8}.rounds button[aria-pressed=true]{background:#fff;color:#16231b}
 .br{grid-template-columns:repeat(3,min(78vw,320px));gap:30px;margin:8px -16px 0;padding:4px 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}.br::-webkit-scrollbar{display:none}
 .br::after{content:"";width:calc(100vw - min(78vw,320px) - 62px)}.br{grid-template-columns:repeat(3,min(78vw,320px)) auto}
-.col{scroll-snap-align:start;min-height:470px}.br h3{display:none}
+.col{scroll-snap-align:start;min-height:470px}
+.g1{left:64px;top:262px}.g2{left:120px;top:196px}.g3{left:146px;top:310px}.g4{left:104px;top:352px;bottom:auto}.g5{left:60px;top:120px;font-size:11.5px}.g6{left:166px;top:266px;font-size:11px}.g7{left:294px;right:auto;top:84px}.g8{left:246px;right:auto;top:440px}.br h3{display:none}
 .odds{margin-top:18px}.mkt{padding:14px 10px}.mkt .o{gap:10px;padding:8px}.mkt .o b{font-size:14.5px}.mkt .board{margin-top:10px}
 .lap{gap:24px}#mile{min-height:0}
 #bets{padding:22px 12px 90px}#bets h2{font-size:28px}.two{margin-top:14px}.tabs{margin-inline:-12px;padding-inline:12px;scrollbar-width:none}.mk{padding:14px 10px}.tiles{gap:5px}.tiles button{min-height:66px;border-radius:8px;grid-template-columns:30px minmax(0,1fr);gap:7px;padding:8px 6px;font-size:13px;overflow-wrap:anywhere}
@@ -394,8 +396,8 @@ function bracket(k,top,bot,names){
   const first=k=="W"?[bye(top)+match("W1"),match("W2")+bye(bot)]:[bye(top)+match("L1"),match("L2")+bye(bot)];
   const gr=(t,c,css)=>k=="L"?`<span class="gr" aria-hidden="true" style="color:${c};${css}">${t}</span>`:"";
   return`<div class="col"><h3>${names[0]}, Week 15</h3>${first.map(x=>`<div class="pair">${x}</div>`).join("<div style='height:14px;flex:none'></div>")}</div>
-  <div class="col"><h3>${names[1]}, Week 16</h3><div class="pair">${match(k+"3")}${match(k+"4")}</div>${gr("F Jole","#ff5a4d","--h:34px;top:36px;left:9%;font-size:18px;transform:rotate(-6deg)")}${gr("For a bad trade<br>call Keaton Ass","#ff5a4d","--h:-64px;top:calc(50% - 22px);left:5%;transform:rotate(-4deg)")}${gr("Kupp my Balls<br>wuz here","#ff5a4d","--h:46px;top:calc(50% + 18px);right:7%;transform:rotate(5deg)")}${gr("Here I sit, 5-9 and broken hearted","#ff5a4d","--h:-58px;bottom:12px;left:12%;transform:rotate(-2deg)")}</div>
-  <div class="col"><h3>${names[2]}, Week 17</h3><div class="solo">${k=="L"?`<div class="loo2">${gr("#SENDRAVENHOME","#ff5a4d","top:-4%;left:34%;transform:rotate(-2deg)")}${gr("Where's<br>Pookie","#ff5a4d","top:12%;left:0;transform:rotate(-10deg)")}${gr("bumbletits<br>was here","#ff5a4d","top:74%;right:2%;font-size:3.7cqw;transform:rotate(6deg)")}${gr("Flush twice, loser","#1c1c1c","top:10.5%;left:42%;transform:rotate(-3deg)")}${gr("smells worse than<br>gabe's trades","#1c1c1c","top:20%;left:27%;transform:rotate(-4deg)")}${gr("I &lt;3 Sassy<br>Blonde","#c4161c","top:82%;left:38%;transform:rotate(-5deg)")}</div>`:""}${match(k+"F")}${who&&r.real?`<div class="end">${k=="W"?"League champion: ":"Toilet Bowl champion: "}${T[who][0]}</div>`:""}</div></div>`}
+  <div class="col"><h3>${names[1]}, Week 16</h3><div class="pair">${match(k+"3")}${match(k+"4")}</div></div>
+  <div class="col"><h3>${names[2]}, Week 17</h3><div class="solo">${k=="L"?`<div class="loo2">${gr("I &lt;3 Sassy<br>Blonde","#c4161c","top:18.5%;left:40%;transform:rotate(-5deg)")}</div>`:""}${match(k+"F")}${who&&r.real?`<div class="end">${k=="W"?"League champion: ":"Toilet Bowl champion: "}${T[who][0]}</div>`:""}</div></div>`}
 
 // opening projections: seed -> [week 15, week 16, week 17], best lineup, ESPN
 const OPEN={asOf:"Dec 15",p:{1:[135.6,126.4,130.4],2:[135.3,137,140.1],3:[129.4,136.2,132.6],4:[118.7,120.3,120.9],5:[118.9,119.1,124.1],6:[121.7,119.5,127.8],7:[111,121.5,126.7],8:[113.8,117.9,115.6],9:[121.4,106.2,119.6],10:[124.8,126.8,117],11:[126.7,121,120.4],12:[123.3,123.6,113.4]}};
@@ -507,7 +509,7 @@ $("shade").onclick=$("closeslip").onclick=()=>sheet(false);
 addEventListener("keydown",e=>{if(e.key=="Escape")sheet(false)});
 for(const box of document.querySelectorAll(".rounds")){const br=$(box.dataset.for),bt=[...box.children],cols=()=>[...br.querySelectorAll(".col")];
   bt.forEach((b,i)=>b.onclick=()=>br.scrollTo({left:cols()[i].offsetLeft-cols()[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
-  br.addEventListener("scroll",()=>{const c=cols(),st=c[1].offsetLeft-c[0].offsetLeft,i=Math.min(2,Math.round(br.scrollLeft/st));bt.forEach((b,j)=>b.setAttribute("aria-pressed",j==i));br.dataset.r=i},{passive:true})}
+  br.addEventListener("scroll",()=>{const c=cols(),st=c[1].offsetLeft-c[0].offsetLeft,i=Math.min(2,Math.round(br.scrollLeft/st));bt.forEach((b,j)=>b.setAttribute("aria-pressed",j==i))},{passive:true})}
 view(false);
 const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sums()});eye.observe($("bets"));
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"),x=e.target.closest("button[data-x]");
