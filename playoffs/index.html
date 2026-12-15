@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Beer League playoffs</title>
+<meta name="claude:search" content="A fantasy football playoff site for A Really Big Beer League. It shows the winners bracket and a reverse losers bracket called the Toilet Bowl, where losing teams advance and the last one runs a beer mile. Visitors tap teams to pick winners, see live betting-style odds for the title and the beer mile and read a scouting report and trade report on all 12 teams; visitors place pretend beer buck bets on a slip; the commissioner enters scores and posts bets. The betting window has a black sportsbook layout with odds tiles and a bet slip on the right. Illustrated with a golden beer mug trophy, a toilet, a grass field, bathroom tile and a running track.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A Really Big Beer League playoffs">
+<meta property="og:description" content="Six teams play for the mug. Six play to not run a beer mile. Place your bets.">
+<meta property="og:image" content="https://gtkobe.github.io/beer-league/playoffs/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#7cc9f2,#12304f);--grass:light-dark(#2f8f3e,#17522a);--stripe:light-dark(#37a049,#1b5f31);--tile:light-dark(#c9edf0,#12424a);--grout:light-dark(#a9dbe0,#0d353c);--track:light-dark(#b93c2b,#6e2219);--beer:light-dark(#f7b733,#5f3c06);--card:light-dark(#fff,#16211d);--ink:light-dark(#16231b,#f1f6ef);--soft:light-dark(#536259,#a9b8ae);--red:light-dark(#c9281c,#ff8172);--line:light-dark(#d5ddd6,#36453c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grass);color:var(--ink);font:500 17px/1.5 Barlow,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}p{margin:.6em 0 0;max-width:62ch}
+section,footer{padding:clamp(36px,5vw,68px) max(4vw,16px)}
+.in{max-width:1200px;margin:auto}.w{color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.face{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);padding:clamp(28px,4vw,52px) 0 0;text-align:center}
+.hero h1{font-size:clamp(34px,6.4vw,52px);padding:0 16px}
+.hero p{margin:12px auto 0;padding:0 16px;font-size:18px;font-weight:600}
+.hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin-top:8px}
+.hero a{color:inherit;font-weight:700;padding:10px 0;text-underline-offset:4px}
+.hero svg{display:block;width:100%;height:clamp(290px,36vw,440px)}
+@keyframes bob{50%{transform:translateY(5px) rotate(4deg)}}
+.ball{animation:bob 3s ease-in-out infinite;transform-origin:745px 262px}
+</style>
+<header class="hero">
+<h1>A Really Big Beer League playoffs</h1>
+<p>Six teams play for the mug. Six play to not run a beer mile.</p>
+<nav><a href="#winners">Winners bracket</a><a href="#toilet">Toilet Bowl</a><a href="#bets">Place bets</a><a href="#mile">Beer mile</a><a href="#scouting">Scouting report</a></nav>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A golden beer mug trophy and a toilet with a football in it, side by side on a football field">
+<defs>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffdc63"/><stop offset="1" stop-color="#e69a17"/></linearGradient>
+<linearGradient id="wt" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e2ea"/></linearGradient>
+<clipPath id="mug"><path d="M372 150h136l-10 170H382z"/></clipPath>
+</defs>
+<g fill="#fff" opacity=".5"><path d="M60 110q10-36 48-28 22-34 58-8 44-8 46 36z"/><path d="M960 90q12-34 50-26 24-30 58-4 40-4 42 30z"/></g>
+<path d="M0 270Q150 215 330 236T700 228t300 8 200-12v196H0z" fill="#1f6b3a"/>
+<path d="M0 300h1200v120H0z" style="fill:var(--grass)"/>
+<g style="fill:var(--stripe)"><path d="M120 300h110L150 420H0zM400 300h100L460 420H310zM680 300h100l70 120H700zM960 300h110l130 100v20h-130z"/></g>
+<g stroke="#fff" stroke-width="4" opacity=".8"><path d="M0 302h1200M600 302v118"/></g>
+<g fill="none" stroke="#ffe04a" stroke-width="11" stroke-linecap="round"><path d="M600 318v-96M526 222h148M526 222V28M674 222V28"/></g>
+<!-- mug trophy -->
+<ellipse cx="452" cy="397" rx="120" ry="12" opacity=".25"/>
+<path d="M352 348h176v48H352z" fill="#7a3b1c"/><path d="M468 348h60v48h-60z" fill="#5b2a12"/><path d="M382 322h116l16 28H366z" fill="#a85425"/>
+<path d="M392 360h96v24h-96z" fill="#ffdc63"/><text x="440" y="378" text-anchor="middle" font-size="16" font-family="Alfa Slab One,Georgia,serif" fill="#4d210d">CHAMP</text>
+<path d="M502 182q66-6 60 50-6 50-64 48" fill="none" stroke="#d98c12" stroke-width="20"/>
+<path d="M372 150h136l-10 170H382z" fill="url(#gold)"/>
+<g clip-path="url(#mug)"><path d="M470 140h50v190h-50z" fill="#c97c0c" opacity=".45"/><path d="M392 140h14v190h-14zM426 140h12v190h-12z" fill="#fff3b8" opacity=".75"/></g>
+<path d="M360 160q-14-30 16-38 8-32 42-22 26-28 52 0 40-6 42 26 24 14 4 36-10 12-24 2-4 30-18 28-14-2-12-28-40 12-62-2-24 14-40-2z" fill="#fff"/>
+<path d="M470 100q40-6 42 26 24 14 4 36-10 12-24 2 10-40-22-64z" fill="#dfe8ee"/>
+<!-- toilet -->
+<ellipse cx="756" cy="397" rx="118" ry="12" opacity=".25"/>
+<path d="M700 112q0-12 12-12h116q12 0 12 12v12H700z" fill="#fff"/><path d="M708 124h124v118H708z" fill="url(#wt)"/><path d="M724 140h30v9h-30z" fill="#93a9b5"/>
+<ellipse cx="748" cy="206" rx="70" ry="66" fill="#fff" stroke="#c3d3dc" stroke-width="5"/>
+<path d="M652 268h198q-4 66-62 84l14 44h-104l12-44q-50-22-58-84z" fill="url(#wt)"/><path d="M790 270h60q-4 66-62 84l14 42h-34z" fill="#b5c9d4"/>
+<ellipse cx="750" cy="268" rx="104" ry="28" fill="#fff" stroke="#b7c9d3" stroke-width="3"/><ellipse cx="750" cy="268" rx="78" ry="18" fill="#2f9fc6"/>
+<g class="ball"><path d="M702 264q44-52 92-4-44 30-92 4z" fill="#8c4320"/><path d="M724 250q24-14 48 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M736 240v10M748 238v10M760 240v10" stroke="#fff" stroke-width="3"/></g>
+<path d="M672 268q78 26 156 0 0 18-78 18t-78-18z" fill="#57bfe0"/>
+</svg>
+</header>
+
+<style>
+#winners{position:relative;overflow:hidden;--ez:clamp(48px,8vw,110px);padding-left:calc(var(--ez) + max(3vw,16px));background:var(--grass)}
+#winners::before{content:"";position:absolute;inset:0 0 0 var(--ez);border-left:6px solid #fff;background:repeating-linear-gradient(90deg,#ffffffb0 0 2px,transparent 2px 2%) 0 14px/100% 16px no-repeat,repeating-linear-gradient(90deg,#ffffffb0 0 2px,transparent 2px 2%) 0 calc(100% - 14px)/100% 16px no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#ffffffc0 calc(10% - 3px) 10%),repeating-linear-gradient(90deg,var(--grass) 0 5%,var(--stripe) 5% 10%)}
+#winners>.in{position:relative}
+.ez{position:absolute;left:0;top:0;bottom:0;width:var(--ez);background:var(--beer);color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ez span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:400 clamp(22px,4.2vw,46px)/1 "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+#toilet{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='56'><path d='M0 1.5H112M0 29.5H112M1.5 0V28M57.5 0V28M29.5 28V56M85.5 28V56' stroke='black' stroke-opacity='.13' stroke-width='3'/></svg>") 0 0/112px 56px,var(--tile)}
+#bl .solo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:440px;position:relative;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440'><ellipse cx='150' cy='430' rx='120' ry='9' fill='black' opacity='.18'/><rect x='55' y='16' width='190' height='124' rx='16' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><rect x='50' y='8' width='200' height='22' rx='10' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><rect x='72' y='44' width='42' height='10' rx='4' fill='rgb(147,169,181)'/><path d='M72 250Q80 340 112 360L102 428H198L188 360Q220 340 228 250Z' fill='rgb(226,236,241)' stroke='rgb(183,201,211)' stroke-width='4'/><ellipse cx='150' cy='220' rx='146' ry='86' fill='white' stroke='rgb(183,201,211)' stroke-width='4'/><ellipse cx='150' cy='226' rx='118' ry='64' fill='rgb(47,159,198)'/></svg>") center/contain no-repeat}
+#bl .solo .m{width:82%}
+#bl .solo .end{background:var(--card);padding:6px 12px;border-radius:8px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end}
+.br{display:grid;gap:26px;margin-top:26px;--c:#fff}#toilet .br{--c:light-dark(#2f7d8a,#6fc3cf)}
+.br h3{font:700 18px/1.3 Barlow,Arial,sans-serif;margin-bottom:10px}
+.col{display:flex;flex-direction:column}.pair{display:grid;gap:14px}
+.m{background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 4px 0 #0003;position:relative;width:100%}
+.t{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;min-height:56px;padding:7px 11px;border:0;background:none;text-align:left}
+.t+.t{border-top:1px solid var(--line)}
+.t svg,.o svg,.sc svg{justify-self:center}.t svg{width:34px;height:30px}.t b{display:block;line-height:1.15;font-size:16px;font-weight:700}.t small{font-size:13px;color:var(--soft)}
+.t i{font:700 18px Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+button.t:hover{background:light-dark(#eef5ee,#22312a)}
+.t.pick{background:light-dark(#ffe9ad,#584311)}.t.out b{text-decoration:line-through;opacity:.6}
+.tbd{color:var(--soft);grid-template-columns:1fr}.note{font-size:14px;font-weight:700;padding:6px 11px;background:light-dark(#edf2ee,#22312a)}
+.end{margin-top:14px;font:400 22px/1.15 "Alfa Slab One",Georgia,serif}
+@media(min-width:680px){
+.br{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.col .pair{flex:1;grid-template-rows:1fr 1fr;align-items:center;position:relative;gap:0}.pair>.m{margin:7px 0;overflow:visible}
+.col{min-height:560px}.pair::after{content:"";position:absolute;left:100%;top:25%;bottom:25%;width:15px;border:3px solid var(--c);border-left:0}
+.col:nth-child(n+2) .m::before{content:"";position:absolute;right:100%;top:50%;width:15px;height:3px;background:var(--c)}
+.solo{flex:1;display:flex;align-items:center;position:relative}#bl .solo .m::before{width:calc(15px + 11%)}.end{position:absolute;top:calc(50% + 84px);margin:0}
+.m>:first-child{border-radius:10px 10px 0 0}.m>:last-child{border-radius:0 0 10px 10px}}
+</style>
+<section id="winners"><div class="ez" aria-hidden="true"><span>A Really Big Beer League</span></div><div class="in">
+<div class="bar w"><div><h2>Winners bracket</h2><p>Win and move on. Top two seeds sit out Week 15. Tap a team to pick it to win.</p></div><button class="btn" id="reset">Clear my picks</button></div>
+<div class="br w" id="bw"></div>
+<div class="odds"><div class="mkt"><h3>Championship odds</h3><div class="board" id="oddsW"></div></div></div></div></section>
+
+<style>
+.odds{display:grid;gap:26px 48px;margin-top:44px}.odds h3{font-size:28px}
+.board{background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 4px 0 #0003}
+.o{display:grid;grid-template-columns:42px minmax(0,1fr) auto 5.4em;gap:12px;align-items:center;padding:9px 14px;line-height:1.15}
+.o+.o{border-top:1px solid var(--line)}.o svg{width:34px;height:30px}.o b{display:block;font-weight:700}.o small{font-size:13px;color:var(--soft)}
+.o em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft);text-align:right}
+.o strong{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;padding:8px 4px;border-radius:7px;background:light-dark(#ffe9ad,#584311)}
+.o.done{opacity:.6}.o.done strong,.o strong:not(.o.done strong){font:700 14px Inter,Arial,sans-serif;background:#1c1c1c;color:#8f8f8f;border-radius:4px}.asof{font-size:15px}
+@media(max-width:420px){.o{gap:8px;padding:9px 10px;grid-template-columns:38px minmax(0,1fr) auto 4.2em}.o svg{width:30px}.o b{font-size:16px}.o strong{font-size:17px}}
+.odds{max-width:780px}
+.mkt{background:#141414;color:#fff;border-radius:14px;padding:16px;font-family:Inter,Arial,sans-serif;box-shadow:0 4px 0 #0003}
+.odds .mkt h3{font:700 18px/1.2 Inter,Arial,sans-serif}.loo{display:flex;align-items:center;gap:8px}.loo svg{width:1.4em;height:1.5em;flex:none}.mkt>p{margin:4px 0 0;color:#b5b5b5;font-size:14px}
+.mkt .board{background:none;color:#fff;box-shadow:none;margin-top:12px;border-radius:0}
+.mkt .o{background:#1f1f1f;border-radius:4px}.mkt .o+.o{border-top:0;margin-top:3px}
+.mkt .o b{font-size:15px}.mkt .o small,.mkt .o em{color:#b5b5b5}
+.mkt .o button{background:#2e2e2e}.mkt .o button:hover{background:#3a3a3a}.mkt .o button[aria-pressed=true]{background:#5fdc3c;color:#071a02}
+</style>
+<section id="toilet"><div class="in">
+<h2>The Toilet Bowl</h2><p>Everything runs backwards. Win and you are safe, done for the year. Lose and you move on. Lose them all and you are the Toilet Bowl champion. The bottom two seeds sit out Week 15.</p>
+<div class="br" id="bl"></div>
+<div class="odds"><div class="mkt"><h3 class="loo">Beer Mile Odds<svg viewBox="0 0 40 44" aria-hidden="true"><rect x="6" y="2" width="22" height="16" rx="3" fill="#fff"/><rect x="10" y="6" width="7" height="2.5" rx="1" fill="#93a9b5"/><ellipse cx="20" cy="22" rx="18" ry="6" fill="#fff"/><ellipse cx="20" cy="22" rx="13" ry="3.5" fill="#2f9fc6"/><path d="M5 24q2 10 9 13l-2 6h16l-2-6q7-3 9-13z" fill="#dfe8ee"/></svg></h3><div class="board" id="oddsL"></div></div></div>
+</div></section>
+
+<style>
+#bets{background:#000;color:#fff;font-family:Inter,Arial,sans-serif;font-size:15px}
+#bets h2,#bets h3{font-family:inherit;font-weight:700}#bets h2{font-size:26px}#bets p{margin:0}
+.sub{color:#b5b5b5;margin-top:8px!important}
+.two{display:grid;gap:22px;margin-top:20px;align-items:start}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:14px}
+.tabs button{flex:none;min-height:44px;font-size:14px;padding:0 clamp(9px,1.4vw,17px);border:2px solid #3d3d3d;border-radius:22px;background:none;font-weight:700}.tabs button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.mk{background:#141414;border-radius:14px;padding:16px;margin-bottom:14px}.mk[hidden]{display:none}.mk h3{font-size:15px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.tiles button{min-height:56px;padding:8px 6px;border:0;border-radius:4px;background:#262626;font-size:14px;line-height:1.35;text-align:center}
+.tiles button b{display:block;color:#5fdc3c;font-size:15px;font-variant-numeric:tabular-nums}.tiles button:hover{background:#333}
+.tiles button[aria-pressed=true]{background:#5fdc3c;color:#071a02}.tiles button[aria-pressed=true] b{color:#071a02}.tiles button:disabled{color:#8f8f8f;cursor:default;background:#1c1c1c}.tiles button:disabled b{color:#8f8f8f}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px;background:#262626;border-radius:4px}.p+.p{margin-top:3px}.p small{color:#b5b5b5;font-size:13px}.p ul{grid-column:1/-1;list-style:none;margin:0;padding:0;font-size:14px}.p li{padding:3px 0}.p strong,.p em{color:#5fdc3c;font-style:normal;font-variant-numeric:tabular-nums}.p strong{color:#fff}
+.slip{background:#f4f4f4;color:#111;border-radius:8px;overflow:hidden;--line:#cfcfcf}
+.slip header{display:flex;gap:9px;align-items:center;padding:15px 16px;font-weight:700;font-size:17px}#count{display:grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:#1c7a1c;color:#fff;font-size:14px}
+.slip>div,.slip>label{display:block;margin:0 16px}.slip label{font-weight:600;font-size:14px}
+.slip select,.slip input{width:100%;min-height:46px;font-size:16px;padding:8px 10px;border:1px solid #9a9a9a;border-radius:6px;background:#fff;color:#111}.slip select{margin-top:4px}
+.empty{padding:26px 8px;text-align:center;color:#555}.empty b{display:block;color:#111;margin-bottom:6px;font-size:16px}
+.b{background:#fff;border:1px solid #ddd;border-radius:6px;margin-top:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:4px 8px;align-items:center;line-height:1.25}
+.b b,.b small{display:block}.b>span>b{font-size:14px;overflow-wrap:anywhere}.b small{font-size:13px;color:#555}.b strong{font-size:16px;color:#1c7a1c;font-variant-numeric:tabular-nums}.b button{height:44px;border:0;background:none;font-size:24px;line-height:1;color:#555}
+.b .st{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.b .st span{font-size:13px;color:#555;text-align:right}.b .st span b{font-size:18px;color:#111}
+.slip>.tot{padding:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px;font-size:14px}.tot b{font-variant-numeric:tabular-nums;text-align:right}
+.slip .go{display:block;width:calc(100% - 32px);margin:14px 16px;min-height:50px;border:0;border-radius:6px;background:#5fdc3c;color:#071a02}.slip .go:disabled{background:#d5d5d5;color:#666;cursor:default}
+#bets #bmsg{margin:0 16px 14px;font-size:14px}#bets #bmsg:empty{display:none}
+#slipout{display:block;width:calc(100% - 32px);min-height:110px;margin:0 16px 16px;font:15px/1.4 Inter,Arial,sans-serif;padding:10px;border-radius:6px;border:1px solid #9a9a9a;background:#fff;color:#111}#slipout[hidden]{display:none}
+#desk textarea{display:block;width:100%;font:inherit;font-size:16px;padding:8px 10px;border:0;border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px}
+#chip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#5fdc3c;color:#071a02;font-weight:700;padding:12px 20px;border-radius:24px;box-shadow:0 4px 14px #0006;z-index:5;white-space:nowrap;text-decoration:none}#chip[hidden]{display:none}
+.o button{font:700 16px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:44px;padding:6px 4px;border:0;border-radius:4px;background:#262626;color:#5fdc3c}.o button:hover{background:#333}.o button[aria-pressed=true]{background:#5fdc3c;color:#071a02}
+@media(max-width:420px){.o button{font-size:15px}}
+@media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) clamp(290px,34%,370px)}.slip{position:sticky;top:14px}}
+</style>
+<section id="bets"><div class="in"><h2>The betting window</h2>
+<p class="sub">100 beer bucks each for the whole playoffs. Pretend money, real bragging rights.</p>
+<p class="sub" id="lock"></p>
+<div class="two"><div>
+<div class="tabs" id="tabs"><button data-t="" aria-pressed="true">All odds</button><button data-t="W" aria-pressed="false">Champion</button><button data-t="L" aria-pressed="false">Beer mile</button><button data-t="B" aria-pressed="false">League bets</button></div>
+<div class="mk" data-m="W"><h3>League champion</h3><div class="tiles" id="tW"></div></div>
+<div class="mk" data-m="L"><h3>To run the beer mile</h3><div class="tiles" id="tL"></div></div>
+<div class="mk" data-m="B"><h3>League bets</h3><div id="book"></div></div></div>
+<aside class="slip" aria-label="Bet slip"><header><span id="count">0</span>Bet slip</header>
+<label for="who">Who are you?<select id="who"></select></label>
+<div id="slip"></div><div class="tot"><span>Total bet</span><b id="tb"></b><span>Bucks left</span><b id="left"></b></div>
+<button class="btn go" id="place">Copy my slip</button><p id="bmsg" role="status"></p>
+<textarea id="slipout" aria-label="Your slip text" readonly hidden></textarea></aside></div>
+</div></section>
+
+<style>
+#mile{background:var(--track);color:#fff;position:relative}
+.lap{display:grid;gap:30px 52px;align-items:center}.lap ol{list-style:none;margin:20px 0 0;padding:0}.lap li{padding:10px 0;border-top:2px solid #fff6;max-width:60ch}
+.lap svg{width:100%;height:auto;display:block}
+@media(min-width:800px){.lap{grid-template-columns:1fr 1fr}}
+</style>
+<section id="mile"><div class="in lap"><div>
+<h2>The punishment: one beer mile</h2>
+<ol><li><b>Four beers, four laps.</b> Drink a full beer, run a lap, repeat until you hit a mile.</li>
+<li><b>Finish the beer before you run a lap.</b></li>
+<li><b>Puke and you owe a lap plus another beer.</b></li>
+<li><b>At least one other league member has to be there.</b> They witness it and drive you home.</li></ol>
+</div>
+<svg viewBox="0 0 560 360" role="img" aria-label="A running track with four beer cans, one at the start of each lap">
+<rect x="10" y="10" width="540" height="340" rx="170" fill="#e2694f"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="10" y="10" width="540" height="340" rx="170"/><rect x="34" y="34" width="492" height="292" rx="146"/><rect x="58" y="58" width="444" height="244" rx="122"/></g>
+<rect x="82" y="82" width="396" height="196" rx="98" fill="#3c9c4b" stroke="#fff" stroke-width="3"/><path d="M280 278v72" stroke="#fff" stroke-width="9" stroke-dasharray="9 6"/>
+<g id="cans"></g></svg></div></section>
+
+<style>
+#scouting{background:repeating-linear-gradient(transparent 0 31px,light-dark(#e3e8e0,#26302b) 31px 32px),light-dark(#fbf7ec,#18201c);padding-top:64px;padding-bottom:36px;position:relative}#scouting h2{font-size:clamp(26px,3.6vw,34px)}#scouting>.in>p{font-size:15px}
+#scouting::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--beer)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 24px;margin-top:14px}
+.sc article{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:10px 0;border-top:2px solid light-dark(#16231b40,#ffffff40)}
+.sc svg{width:36px}.sc h3{font-size:16px}.sc p{margin-top:3px;font-size:14px;line-height:1.3}.sc small{font-size:13px;font-weight:600}
+.tr{margin-top:34px}.tr>p{font-size:15px}#scouting .tr h3{font-size:26px}
+.deals{display:grid;gap:16px;margin-top:16px}
+.d{background:#000;color:#e7e9ea;border-radius:14px;overflow:hidden;font:400 15px/1.4 Inter,Arial,sans-serif}
+.tw{padding:16px}.tw header{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center}.tw header svg{width:42px;height:42px;display:block}
+.who{line-height:1.25}.who b{display:inline-flex;align-items:center;gap:5px;font-size:16px}.who b svg{width:17px;height:17px}.who span{display:block;color:#8b98a5;font-size:14px}
+.tw p{margin:12px 0 0;font-size:16px}
+.pic{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid #38444d;background:#000;aspect-ratio:10/9}.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.pic div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16px;color:#fff;background:linear-gradient(transparent 42%,#000d 76%,#7d0d0d 93%,#d51c1c)}
+.pic strong{font:400 clamp(44px,9cqw,68px)/1 "Alfa Slab One",Georgia,serif;letter-spacing:.01em}.pic{container-type:inline-size}.pic strong{font-size:17cqw}.pic em{font-style:normal;font-weight:700;font-size:13px;margin-top:4px}
+.an{background:#16181c;padding:16px}.fk{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}.fk small{color:#ff6b61;font-weight:700;font-size:14px;display:block}.fk b{font-size:19px;line-height:1.15}
+.an p{margin:12px 0 0;font-size:15px}
+.sd{margin-top:16px}.sd h4{margin:0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:700 15px/1.2 Inter,Arial,sans-serif}.sd h4 span:last-child{font-size:19px;font-variant-numeric:tabular-nums}
+.sd>div{height:10px;margin:6px 0;border-radius:4px;background:#2f3336}.sd i{display:block;height:100%;border-radius:4px;background:#ff6b61}.sd.up i{background:#5fdc3c}
+.sd ul{list-style:none;margin:0;padding:0;font-size:14px;color:#b6bec5}.sd li{display:flex;justify-content:space-between;gap:10px;padding:1px 0}.sd li span:last-child{font-variant-numeric:tabular-nums}
+@media(min-width:640px){.d{display:grid;grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.deals{grid-template-columns:repeat(3,minmax(0,1fr))}.d{grid-template-columns:none;grid-template-rows:subgrid;grid-row:span 2;gap:0}.tw{display:flex;flex-direction:column}.pic{flex:1 0 auto}}
+footer{background:var(--grass);color:#fff}details{max-width:720px}summary{font-weight:700;cursor:pointer;padding:10px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}form label{font-weight:600}form .f{grid-column:1/-1}
+form select,form input{display:block;width:100%;min-height:46px;font-size:16px;padding:8px 10px;border:0;border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section id="scouting"><div class="in"><h2>Scouting report</h2><p>Regular season numbers, straight from ESPN.</p><div class="sc" id="sc"></div>
+<div class="tr" id="trades"><h3>Trade report</h3><p>All three trades this season. Points are what each player scored in his new team's starting lineup, from the trade through Week 14.</p><div class="deals" id="deals"></div></div></div></section>
+
+<a id="chip" href="#bets" hidden></a>
+<footer><div class="in"><details id="desk"><summary>Commissioner: scores and bets</summary>
+<form id="form"><label class="f" for="game">Game<select id="game"></select></label>
+<label for="sa"><span id="la">Team</span><input id="sa" inputmode="decimal" autocomplete="off"></label><label for="sb"><span id="lb">Team</span><input id="sb" inputmode="decimal" autocomplete="off"></label>
+<div class="f row"><button class="btn" type="submit" id="live">Save score</button><button class="btn" type="button" id="final">Mark final</button><button class="btn" type="button" id="clear">Clear game</button></div></form>
+<form id="betform"><label class="f" for="paste">Post betting slips<textarea id="paste" rows="4" placeholder="Paste slips from the group chat. Several at once is fine."></textarea></label>
+<div class="f row"><button class="btn" type="submit">Post slips</button></div>
+<label for="rmwho">Remove someone's bets<select id="rmwho"></select></label><div class="row" style="align-self:end"><button class="btn" type="button" id="rm">Remove</button></div></form></details>
+<p id="msg" role="status"></p><p>A Really Big Beer League, 2026 season.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// seed:[name, manager, record, points for, helmet colour, blurb]
+const T={
+1:["Cee Deez Nutz","Michael","10-4",1722.14,"#d92b2b","Five straight wins and the fewest points scored against anyone. Good, lucky, or both."],
+2:["Loveland Island","Emily","9-5",1862.86,"#e8cf1b","Most points in the league by 100. Got Tee Higgins and Matthew Golden for one Nico Collins."],
+3:["The MonanGynecologist","Jole","8-6",1762.72,"#8a8174","Three wins in a row and the Chuba Hubbard heist. The Big Yahu connection is working."],
+4:["Ass Etienne","Tristan","8-6",1713.88,"#b8329b","7-1 on the road, 1-5 at home. Should never sleep in their own bed."],
+5:["JerkinGoff","Tanner","7-7",1582.88,"#a9cf28","Took more points against than anyone and still got in. Survived the toughest schedule in the league."],
+6:["O'tooles bound","Noah","7-7",1688.8,"#8f1d24","Lost three straight and backed into the last playoff spot."],
+7:["DJ Hail","Carter","7-7",1655.26,"#4c9fc4","6-1 at home, 1-6 away. Same record as two playoff teams, and outscored one of them."],
+8:["Keaton Ass","Gabe","7-7",1515.36,"#a34a24","75 moves, 49 trade offers and two trades, both disasters. All for the third-fewest points."],
+9:["Amon Drugs","Jacob","6-8",1558.26,"#f08a1d","28 moves to finish two games under .500. Please put the waiver wire down."],
+10:["Rayzos","Raven","5-9",1623.4,"#17804a","Winless at home, 0-6. Outscored a playoff team and it did not matter."],
+11:["Kupp my Balls","Kyle","5-9",1502.2,"#79b82e","Eight moves all year. Set it, forgot it, and here we are."],
+12:["Benjamin Suttonyahu","Esquire","5-9",1430.92,"#5a3a9c","Won the biggest trade of the year, got robbed in the next one, and still scored the fewest points."]};
+// slots: a seed number, or the id of the game whose advancing team fills it
+const G={W1:[5,4],W2:[6,3],W3:[1,"W1"],W4:[2,"W2"],WF:["W3","W4"],L1:[8,9],L2:[7,10],L3:[12,"L1"],L4:["L2",11],LF:["L3","L4"]};
+const WK=["Week 15","Week 16","Week 17"],wk=id=>id[1]=="F"?WK[2]:+id[1]>2?WK[1]:WK[0];
+const KEY="rbbl26picks";
+let S={},P={},db=null;
+// on GitHub Pages: scores and projections come from data.json in the repo, bets from the league's Firebase.
+// closes = when betting locks for the week. Everywhere else the page uses the Claude database.
+const LIVE=location.hostname.endsWith("github.io"),BETS="https://arbbl-a81aa-default-rtdb.firebaseio.com/polls/playoffs26bets";
+let closes=null,sync=async()=>{};
+const shut=()=>closes!==null&&Date.now()>=closes;
+try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+const num=v=>typeof v=="number"&&isFinite(v)?v:null;
+
+// winner of a game: official if final, otherwise your pick when picks is true
+function res(id,picks){
+  const [a,b]=sides(id,picks);if(!a||!b)return null;
+  const s=S[id],x=num(s?.s?.[a]),y=num(s?.s?.[b]);
+  if(s?.final===true&&x!==null&&y!==null&&x!==y)return{win:x>y?a:b,lose:x>y?b:a,real:sides(id,false).every(Boolean)};
+  if(picks&&(P[id]==a||P[id]==b))return{win:P[id],lose:P[id]==a?b:a,real:false};
+  return null}
+function adv(id,picks){const r=res(id,picks);return r&&(id[0]=="L"?r.lose:r.win)}
+function sides(id,picks){return G[id].map(x=>typeof x=="number"?x:adv(x,picks))}
+
+// seeds with a photo at faces/<seed>.jpg; everyone else keeps a helmet
+const FACES=[1,2,3,4,5,6,7,8,9,10,11,12];
+const badge=n=>FACES.includes(+n)?`<img class="face" src="faces/${n}.jpg" alt="">`:helmet(T[n][4]);
+const helmet=c=>`<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M4 25C3 10 13 3 25 3s20 8 20 19l-15 2 2 9-6 5H11C6 35 4 31 4 25z" fill="${c}"/><path d="M25 3c12 0 20 8 20 19l-6 1C38 12 33 6 25 3z" fill="#fff" opacity=".4"/><circle cx="21" cy="25" r="3.5" fill="#fff"/><path d="M31 27h15l-2 12H30M31 33h14" fill="none" stroke="#8a969b" stroke-width="3"/></svg>`;
+function team(id,n,r,other){
+  if(!n)return`<div class="t tbd">${typeof other=="string"?(id[0]=="L"?"Loser":"Winner")+" of "+slot(other):""}</div>`;
+  const t=T[n],v=num(S[id]?.s?.[n]),on=r&&r.win==n,off=r&&r.real&&r.win!=n;
+  return`<button class="t${on?" pick":""}${off&&id[0]=="W"?" out":""}" data-g="${id}" data-n="${n}" aria-pressed="${!!on}" aria-label="Pick ${t[0]} to win">${badge(n)}<span><b>${t[0]}</b><small>#${n}, ${t[2]}${t[1]?", "+t[1]:""}</small></span><i>${v===null?"":v.toFixed(1)}</i></button>`}
+const slot=id=>({W3:"the #1 seed's game",W4:"the #2 seed's game",L3:"the #12 seed's game",L4:"the #11 seed's game"})[id]||G[id].map(n=>"#"+n).join(" vs ");
+function match(id){
+  const [a,b]=sides(id,true),r=res(id,true);let note="";
+  if(r){const q=r.real?"":"Your pick: ";
+    note=q+(id=="WF"?T[r.win][0]+" wins it all":id=="LF"?T[r.lose][0]+" runs the mile":id[0]=="W"?T[r.win][0]+" moves on":T[r.win][0]+" is safe")}
+  return`<div class="m">${team(id,a,r,G[id][0])}${team(id,b,r,G[id][1])}${note?`<div class="note">${note}</div>`:""}</div>`}
+const bye=n=>`<div class="m"><div class="t">${badge(n)}<span><b>${T[n][0]}</b><small>#${n}, ${T[n][2]}${T[n][1]?", "+T[n][1]:""}</small></span></div><div class="note">Bye week</div></div>`;
+function bracket(k,top,bot,names){
+  const r=res(k+"F",true),who=r&&(k=="W"?r.win:r.lose);
+  const first=k=="W"?[bye(top)+match("W1"),match("W2")+bye(bot)]:[bye(top)+match("L1"),match("L2")+bye(bot)];
+  return`<div class="col"><h3>${names[0]}, Week 15</h3>${first.map(x=>`<div class="pair">${x}</div>`).join("<div style='height:14px;flex:none'></div>")}</div>
+  <div class="col"><h3>${names[1]}, Week 16</h3><div class="pair">${match(k+"3")}${match(k+"4")}</div></div>
+  <div class="col"><h3>${names[2]}, Week 17</h3><div class="solo">${match(k+"F")}${who&&r.real?`<div class="end">${k=="W"?"League champion: ":"Toilet Bowl champion: "}${T[who][0]}</div>`:""}</div></div>`}
+
+// opening projections: seed -> [week 15, week 16, week 17], best lineup, ESPN
+const OPEN={asOf:"Dec 15",p:{1:[135.6,126.4,130.4],2:[135.3,137,140.1],3:[129.4,136.2,132.6],4:[118.7,120.3,120.9],5:[118.9,119.1,124.1],6:[121.7,119.5,127.8],7:[111,121.5,126.7],8:[113.8,117.9,115.6],9:[121.4,106.2,119.6],10:[124.8,126.8,117],11:[126.7,121,120.4],12:[123.3,123.6,113.4]}};
+let M=OPEN,B={},boss=false;const now={W:{},L:{}};
+const SK="rbbl26slip";let slip={who:"",b:[],id:""};
+try{const x=JSON.parse(localStorage.getItem(SK));if(x&&Array.isArray(x.b))slip=x}catch{}
+// expected score is 70% projection, 30% season average; one team's week swings about 22 points
+const mean=(n,w,m)=>.7*(num(m.p?.[n]?.[w])??OPEN.p[n][w])+.3*T[n][3]/14;
+const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)*.3989423*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
+function dist(x,m,live){
+  if(typeof x=="number")return{[x]:1};
+  const done=live&&adv(x,false);if(done)return{[done]:1};
+  const w=WK.indexOf(wk(x)),[A,B]=G[x].map(s=>dist(s,m,live)),d={};
+  for(const a in A)for(const b in B){const p=A[a]*B[b],win=cdf((mean(a,w,m)-mean(b,w,m))/31),up=x[0]=="L"?1-win:win;
+    d[a]=(d[a]||0)+p*up;d[b]=(d[b]||0)+p*(1-up)}
+  return d}
+const ml=p=>{const v=p>=.5?100*p/(1-p):100*(1-p)/p,st=v<200?5:v<1000?10:v<5000?50:500,n=Math.max(100,Math.round(v/st)*st);return p>.5&&n>100?-n:n};
+const fmt=n=>n==100?"Even":(n>0?"+":"")+n;
+const line=p=>fmt(ml(p));
+function board(k,seeds){
+  const d=now[k]=dist(k+"F",M,true),o=dist(k+"F",OPEN,false);
+  $("odds"+k).innerHTML=seeds.sort((a,b)=>(d[b]||0)-(d[a]||0)||a-b).map(n=>{
+    const p=d[n]||0,was=line(o[n]),cur=p>0&&p<1?line(p):"",bk=Object.values(B).filter(x=>x.b.some(y=>y.k==k&&y.n==n)).length;
+    return`<div class="o${p?"":" done"}">${badge(n)}<span><b>${T[n][0]}</b><small>${T[n][1]}${cur!=was?", opened "+was:""}${bk?`, ${bk} ${bk==1?"backer":"backers"}`:""}</small></span><em>${p>0&&p<1?(p*100).toFixed(p<.01?1:0)+"%":""}</em>${cur?`<button data-k="${k}" data-b="${n}" aria-pressed="${slip.b.some(x=>x.k==k&&x.n==n)}" aria-label="Bet on ${T[n][0]} ${k=="W"?"to win the league":"to run the beer mile"} at ${cur}">${cur}</button>`:`<strong>${p?(k=="W"?"Champ":"Running"):(k=="W"?"Out":"Safe")}</strong>`}</div>`}).join("")}
+
+function draw(){
+  const f=document.activeElement?.dataset,back=f?.g&&`[data-g="${f.g}"][data-n="${f.n}"]`;
+  $("bw").innerHTML=bracket("W",1,2,["Round 1","Semifinals","Championship"]);
+  $("bl").innerHTML=bracket("L",12,11,["Round 1","Round 2","Toilet Bowl"]);
+  if(back)document.querySelector(back)?.focus({preventScroll:true});
+  board("W",[1,2,3,4,5,6]);board("L",[7,8,9,10,11,12]);
+  for(const e of document.querySelectorAll("[data-asof]"))e.textContent="Projections from "+(M.asOf||OPEN.asOf)+". Lines move when a game goes final. The percentage is the chance behind each line.";drawBets()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;
+  const{g}=b.dataset,n=+b.dataset.n;if(res(g,false)){say("That game is already final.");return}
+  if(P[g]==n)delete P[g];else P[g]=n;keep();draw()});
+$("reset").onclick=()=>{P={};keep();draw()};
+const say=t=>{$("msg").textContent=t};
+
+// betting. slip code: [BBL bettorSeed W2x60 L8x40 id], priced when the commissioner posts it
+const open=(k,n)=>{const p=now[k][n]||0;return p>0&&p<1};
+const what=x=>T[x.n][0]+(x.k=="W"?" to win it all":" to run the mile");
+const win=(s,o)=>Math.round(s*(o>0?o/100:100/-o));
+const spent=w=>(B[w]?.b||[]).reduce((a,x)=>a+x.s,0);
+const person=n=>T[n][1]+" ("+T[n][0]+")";
+const okBet=x=>x&&(x.k=="W"?x.n>=1&&x.n<=6:x.k=="L"&&x.n>=7&&x.n<=12)&&Number.isInteger(x.n)&&Number.isInteger(x.s)&&x.s>0;
+function keepSlip(){slip.id=Math.random().toString(36).slice(2,6).padEnd(4,"0");try{localStorage.setItem(SK,JSON.stringify(slip))}catch{}$("slipout").hidden=true}
+function toggle(k,n){const i=slip.b.findIndex(x=>x.k==k&&x.n==n);
+  if(i>=0)slip.b.splice(i,1);else{if(k=="L"&&n==slip.who)return bsay("You can't bet on yourself to run the mile. Nice try.");
+    const free=100-(slip.who?spent(slip.who):0)-slip.b.reduce((a,x)=>a+x.s,0);slip.b.push({k,n,s:Math.max(1,Math.min(25,free))})}
+  bsay("");keepSlip();draw()}
+const bsay=t=>{$("bmsg").textContent=t};
+function drawBets(){
+  const a=document.activeElement;
+  if(a!=$("who"))$("who").innerHTML=`<option value="">Pick your name</option>`+Object.keys(T).map(n=>`<option value="${n}"${n==slip.who?" selected":""}>${person(n)}</option>`).join("");
+  for(const[k,l]of[["W",[1,2,3,4,5,6]],["L",[7,8,9,10,11,12]]])$("t"+k).innerHTML=l.sort((x,y)=>(now[k][y]||0)-(now[k][x]||0)||x-y).map(n=>{const ok=open(k,n),p=now[k][n]||0;
+    return`<button data-k="${k}" data-b="${n}" ${ok?`aria-pressed="${slip.b.some(x=>x.k==k&&x.n==n)}"`:"disabled"}>${T[n][0]}<b>${ok?fmt(ml(p)):p?(k=="W"?"Champion":"Running"):(k=="W"?"Out":"Safe")}</b></button>`}).join("");
+  if(!$("slip").contains(a)||a.tagName!="INPUT")$("slip").innerHTML=slip.b.map((x,i)=>`<div class="b"><span><b>${T[x.n][0]}</b><small>${x.k=="W"?"League champion":"To run the beer mile"}</small></span><strong data-l="${i}"></strong><button data-x="${i}" aria-label="Remove ${what(x)}">&times;</button><div class="st"><label>Bet<input id="stake${i}" data-i="${i}" inputmode="numeric" value="${+x.s||""}" aria-label="Beer bucks on ${what(x)}"></label><span>To pay<b data-w="${i}"></b></span></div></div>`).join("")||`<div class="empty"><b>Your picks will show up here</b>Tap any odds to add a bet.</div>`;
+  sums();
+  const rows=Object.entries(B).map(([w,d])=>{let cash=100;const li=d.b.map(x=>{
+      const f=res(x.k+"F",false),hit=f&&(x.k=="W"?f.win:f.lose)==x.n,p=now[x.k][x.n]||0,dead=p===0;cash-=x.s;if(hit)cash+=x.s+win(x.s,x.o);
+      return`<li>${x.s} on ${what(x)} <em>${fmt(x.o)}</em>, ${hit?"won "+win(x.s,x.o):dead?"lost":"wins "+win(x.s,x.o)}</li>`}).join("");
+    return{cash,h:`<div class="p"><span><b>${T[w][1]}</b> <small>${T[w][0]}</small></span><strong>${cash} left</strong><ul>${li}</ul></div>`}}).sort((a,b)=>b.cash-a.cash);
+  $("book").innerHTML=rows.map(x=>x.h).join("")||`<p class="none">No bets posted yet. Be the first.</p>`;
+  $("rmwho").innerHTML=Object.keys(B).map(w=>`<option value="${w}">${T[w][1]}</option>`).join("")||`<option value="">No bets yet</option>`;
+  $("place").textContent=boss?"Post my bets":"Copy my slip"}
+function sums(){
+  let t=0;slip.b.forEach((x,i)=>{const s=x.s||0,ok=open(x.k,x.n),o=ok?ml(now[x.k][x.n]):0;t+=s;const e=document.querySelector(`[data-w="${i}"]`),l=document.querySelector(`[data-l="${i}"]`);if(e)e.textContent=ok?s+win(s,o):0;if(l)l.textContent=ok?fmt(o):"Closed"});
+  const left=100-(slip.who?spent(slip.who):0)-t;
+  $("count").textContent=slip.b.length;$("tb").textContent=t;$("left").textContent=left<0?-left+" over":left;
+  $("place").disabled=left<0||!slip.b.length||shut();
+  $("lock").textContent=closes===null?"":shut()?"Betting is closed until this week's results are posted.":"Betting closes "+new Date(closes).toLocaleString("en-US",{weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})+".";
+  $("chip").textContent=`Your slip: ${slip.b.length} ${slip.b.length==1?"bet":"bets"}`;$("chip").hidden=!slip.b.length||seen}
+let seen=false;
+const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sums()});eye.observe($("bets"));
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"),x=e.target.closest("button[data-x]");
+  if(b){const q=(b.closest(".tiles")?".tiles ":".o ")+`[data-k="${b.dataset.k}"][data-b="${b.dataset.b}"]`;toggle(b.dataset.k,+b.dataset.b);document.querySelector(q)?.focus({preventScroll:true})}
+  if(x){slip.b.splice(+x.dataset.x,1);keepSlip();draw()}});
+$("who").onchange=e=>{slip.who=e.target.value;const n=slip.b.length;slip.b=slip.b.filter(x=>!(x.k=="L"&&x.n==slip.who));bsay(slip.b.length<n?"Took off the bet on yourself to run the mile. That one is not allowed.":"");e.target.blur();keepSlip();draw()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("tabs").children)x.setAttribute("aria-pressed",x==b);for(const m of document.querySelectorAll(".mk"))m.hidden=!!b.dataset.t&&m.dataset.m!=b.dataset.t};
+$("slip").oninput=e=>{const i=e.target.dataset.i;if(i==null)return;slip.b[i].s=/^\d+$/.test(e.target.value.trim())?+e.target.value:0;keepSlip();sums()};
+$("place").onclick=async()=>{
+  if(!slip.who)return bsay("Pick your name first.");
+  if(slip.b.some(x=>!(x.s>0)))return bsay("Every bet needs a whole number of beer bucks.");
+  if(shut())return bsay("Betting is closed until this week's results are posted.");
+  if(slip.b.some(x=>!open(x.k,x.n)))return bsay("One of those bets is already decided. Remove it first.");
+  const code=`[BBL ${slip.who} ${slip.b.map(x=>x.k+x.n+"x"+x.s).join(" ")} ${slip.id}]`;
+  if(boss){$("place").disabled=true;const out=await post(code);bsay(out.msg);if(out.n){slip.b=[];keepSlip();draw()}else sums();return}
+  const text=`${T[slip.who][1]}'s bets: ${slip.b.map(x=>x.s+" on "+what(x)).join(", ")} ${code}`;
+  $("slipout").value=text;$("slipout").hidden=false;
+  try{await navigator.clipboard.writeText(text);bsay("Copied. Paste it in the group chat. Your odds lock when the commissioner posts it.")}
+  catch{$("slipout").select();bsay("Copy the text below and send it to the group chat. Your odds lock when the commissioner posts it.")}};
+async function post(text){
+  if(!db)return{n:0,msg:"The betting board is not connected in this view. Open the page signed in to Claude."};
+  const out=[];let n=0;if(LIVE)try{await sync()}catch{return{n:0,msg:"Could not reach the betting board. Try again in a second."}}
+  for(const m of text.matchAll(/\[BBL (\d{1,2})((?: [WL]\d{1,2}x\d{1,3})+) ([a-z0-9]{4})\]/g)){
+    const w=+m[1],id=m[3];if(!T[w]){out.push("One slip has an unknown name.");continue}
+    const nb=m[2].trim().split(" ").map(x=>({k:x[0],n:+x.slice(1).split("x")[0],s:+x.split("x")[1]})),who=T[w][1];
+    const old=B[w]||{b:[],ids:[]};
+    if(old.ids.includes(id)){out.push(who+": already posted.");continue}
+    if(!nb.every(okBet)||nb.some(x=>!open(x.k,x.n))){out.push(who+": has a bet that is already decided or not valid.");continue}
+    if(nb.some(x=>x.k=="L"&&x.n==w)){out.push(who+": can't bet on themselves to run the mile.");continue}
+    const sum=spent(w)+nb.reduce((a,x)=>a+x.s,0);if(sum>100){out.push(who+": goes "+(sum-100)+" over the 100 limit.");continue}
+    const doc={b:[...old.b,...nb.map(x=>({...x,o:ml(now[x.k][x.n])}))],ids:[...old.ids,id]};
+    try{await db.doc("bets/"+w).set(doc);B[w]=doc;n++;out.push(who+": posted.")}catch{out.push(who+(LIVE?": could not save. Try again in a second.":": could not save. Only the commissioner can post bets."))}}
+  draw();return{n,msg:out.join(" ")||"No slips found in that text."}}
+$("betform").onsubmit=async e=>{e.preventDefault();say("Saving.");const o=await post($("paste").value);say(o.msg);if(o.n)$("paste").value=""};
+$("rm").onclick=()=>{const w=$("rmwho").value;if(w)write(()=>db.doc("bets/"+w).delete(),T[w][1]+"'s bets are removed.")};
+
+// commissioner desk
+function games(){const cur=$("game").value,l=Object.keys(G).filter(id=>sides(id,false).every(Boolean));
+  $("game").innerHTML=l.map(id=>{const[a,b]=sides(id,false);return`<option value="${id}">${wk(id)}: ${T[a][0]} vs ${T[b][0]}${res(id,false)?" (final)":""}</option>`}).join("");
+  if(l.includes(cur))$("game").value=cur;else fill()}
+function fill(){const id=$("game").value,[a,b]=sides(id,false);$("la").textContent=T[a][0];$("lb").textContent=T[b][0];
+  $("sa").value=num(S[id]?.s?.[a])??"";$("sb").value=num(S[id]?.s?.[b])??""}
+$("game").onchange=fill;
+async function save(final){
+  const id=$("game").value,[a,b]=sides(id,false),x=parseFloat($("sa").value),y=parseFloat($("sb").value);
+  if(!isFinite(x)||!isFinite(y))return say("Enter a score for both teams.");
+  if(final&&x===y)return say("That is a tie. Adjust the winning team's score by 0.1 using your ESPN tiebreaker, then mark it final.");
+  await write(()=>db.doc("scores/"+id).set({s:{[a]:x,[b]:y},final}),final?"Final score saved.":"Score saved.")}
+async function write(fn,ok){
+  if(!db)return say("Live scores are not connected in this view. Open the page signed in to Claude.");
+  say("Saving.");try{await fn();say(ok)}catch{say("Could not save. Only the commissioner can change scores.")}}
+$("form").onsubmit=e=>{e.preventDefault();save(false)};
+$("final").onclick=()=>save(true);
+$("clear").onclick=()=>write(()=>db.doc("scores/"+$("game").value).delete(),"Game cleared.").then(()=>{$("sa").value=$("sb").value=""});
+
+$("sc").innerHTML=Object.entries(T).map(([n,t])=>`<article>${badge(n)}<div><h3>${t[0]}</h3><small>#${n}, ${t[2]}, ${t[3].toLocaleString("en-US",{minimumFractionDigits:1})} points</small><p>${t[5]}</p></div></article>`).join("");
+// trades: date, post paragraphs, photo seeds, who got f'ed, sides [seed, [player, points started for the new team]], analysis
+const D=[
+["Sep 29",["Keaton Ass has agreed to send Bucky Irving, Jaylen Warren, Matthew Stafford and Dontayvion Wicks to Benjamin Suttonyahu for Saquon Barkley and Sam Darnold, per league sources.","Four players out, two back. Keaton Ass believes he won the deal."],[8,12],8,[[12,[["Bucky Irving",197.3],["Jaylen Warren",140.9],["Matthew Stafford",47.7],["Dontayvion Wicks",0]]],[8,[["Saquon Barkley",81.8],["Sam Darnold",13.3]]]],"The worst trade of the year. Irving alone more than doubled everything that came back, and Darnold made one start before he was dropped."],
+["Sep 29",["Keaton Ass is sending Tee Higgins and Matthew Golden to Loveland Island for Nico Collins, per league sources.","It is his second trade of the day. People close to the situation are asking him to put the phone down."],[8,2],8,[[2,[["Matthew Golden",185.5],["Tee Higgins",146.9]]],[8,[["Nico Collins",145.6]]]],"Collins was fine. The problem is that either guy going the other way outscored him, and Loveland Island got both."],
+["Oct 13",["Benjamin Suttonyahu has agreed to send Chuba Hubbard and KC Concepcion to The MonanGynecologist for Michael Wilson and Jacory Croskey-Merritt, per league sources.","Hubbard averaged nearly 20 points over his first four games. It is unclear why this happened."],[12,3],12,[[3,[["Chuba Hubbard",224.5],["KC Concepcion",37.2]]],[12,[["Michael Wilson",56.6],["Jacory Croskey-Merritt",0]]]],"Hubbard went for 44 in Week 12. Croskey-Merritt never left the bench, and both guys Suttonyahu got were later dropped. All the good will from the Irving deal, gone in two weeks."]];
+const mug=`<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#b93c2b"/><path d="M27 18q8-1 7 6-1 6-8 6" fill="none" stroke="#fff" stroke-width="3"/><path d="M11 15h17l-1.500 18h-14z" fill="#f7b733"/><path d="M15 19v11M20 19v11M24.500 19v11" stroke="#fff3b8" stroke-width="2"/><path d="M9.500 16q-2-5 3-6 2-4 6-2 4-3 7 1 5 0 4.500 5-1 3-4 2-8 2-16.500 0z" fill="#fff"/></svg>`;
+const tick=`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#f7b733"/><path d="M6 10.500l3 3 5.500-6.500" fill="none" stroke="#16231b" stroke-width="2.200"/></svg>`;
+$("deals").innerHTML=D.map(([when,post,pics,bad,sd,v])=>{const tot=sd.map(x=>x[1].reduce((a,y)=>a+y[1],0)),m=Math.max(...tot);
+  return`<article class="d"><div class="tw"><header>${mug}<div class="who"><b>Adam Schooner${tick}</b><span>@BeerLeagueInsider, ${when}</span></div></header><p><b>Trade:</b> ${post[0]}</p><p>${post[1]}</p><div class="pic">${pics.map(n=>`<img src="faces/wide-${n}.jpg" alt="${T[n][0]}">`).join("")}<div><strong>TRADED</strong><em>Breaking news</em></div></div></div>
+  <div class="an"><div class="fk">${badge(bad)}<div><small>Loser of the trade</small><b>${T[bad][0]}</b></div></div><p>${v}</p>${sd.map(([n,pl],i)=>`<div class="sd${tot[i]==m?" up":""}"><h4><span>${T[n][0]} got</span><span>${tot[i].toFixed(1)}</span></h4><div><i style="width:${tot[i]/m*100}%"></i></div><ul>${pl.map(p=>`<li><span>${p[0]}</span><span>${p[1]?p[1].toFixed(1):"Never started"}</span></li>`).join("")}</ul></div>`).join("")}</div></article>`}).join("");
+$("cans").innerHTML=[0,1,2,3].map(i=>`<g transform="translate(${134+i*76} 122)"><ellipse cx="32" cy="112" rx="30" ry="7" opacity=".25"/><path d="M6 10 12 2h40l6 8v94l-6 8H12l-6-8z" fill="#dfe6ea"/><path d="M6 22h52v70H6z" fill="#f7b733"/><path d="M42 2h10l6 8v94l-6 8H42z" opacity=".16"/><ellipse cx="32" cy="4" rx="20" ry="4" fill="#aab6bd"/><text x="32" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#16231b">Lap</text><text x="32" y="82" text-anchor="middle" font-size="28" font-family="Alfa Slab One,Georgia,serif" fill="#16231b">${i+1}</text></g>`).join("");
+draw();games();fill();
+const cleanBets=x=>({b:x.b.filter(y=>okBet(y)&&num(y.o)!==null).map(y=>({k:y.k,n:y.n,s:y.s,o:y.o})),ids:Array.isArray(x.ids)?x.ids.map(String):[]});
+if(LIVE){
+  boss=true;$("desk").hidden=true;
+  const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error(r.status);return r.json()};
+  db={doc:p=>({set:async d=>{const r=await fetch(BETS+"/s"+p.split("/")[1]+".json",{method:"PUT",body:JSON.stringify(d)});if(!r.ok)throw Error(r.status)}})};
+  let last="";
+  sync=async()=>{const x=await get(BETS+".json")||{},k=JSON.stringify(x);if(k==last)return;last=k;B={};
+    for(const[i,v]of Object.entries(x)){const w=i.slice(1);if(T[w]&&Array.isArray(v?.b))B[w]=cleanBets(v)}draw()};
+  const load=async()=>{try{const d=await get("data.json");S=d.scores||{};if(d.projections)M=d.projections;closes=d.closes?Date.parse(d.closes):null;draw()}catch{}
+    try{await sync()}catch{bsay("The betting board could not load. Refresh to try again.")}};
+  load();setInterval(()=>{if(!document.hidden)load()},30000)}
+else (async()=>{try{const u=await window.claude?.use?.("user");boss=!!(await u?.canEdit());drawBets()}catch{}})();
+
+if(!LIVE)(async()=>{try{db=await window.claude?.use?.("db")||null;if(!db)return;
+  db.collection("scores").onSnapshot(q=>{S={};for(const d of q.docs)S[d.id]=d.data();draw();games();if(!$("form").contains(document.activeElement))fill()},()=>say("Live scores could not load. Refresh to try again."));
+  db.collection("bets").onSnapshot(q=>{B={};for(const d of q.docs){const x=d.data();if(!T[d.id]||!Array.isArray(x?.b))continue;
+    B[d.id]=cleanBets(x)}draw()},()=>{});
+  db.doc("model/proj").onSnapshot(d=>{if(d.exists){M=d.data();draw()}},()=>{});
+}catch{}})();
+}
+</script>
+</body>
+</html>
