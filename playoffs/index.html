@@ -401,12 +401,14 @@ function bracket(k,top,bot,names){
 
 // opening projections: seed -> [week 15, week 16, week 17], best lineup, ESPN
 const OPEN={asOf:"Dec 15",p:{1:[135.6,126.4,130.4],2:[135.3,137,140.1],3:[129.4,136.2,132.6],4:[118.7,120.3,120.9],5:[118.9,119.1,124.1],6:[121.7,119.5,127.8],7:[111,121.5,126.7],8:[113.8,117.9,115.6],9:[121.4,106.2,119.6],10:[124.8,126.8,117],11:[126.7,121,120.4],12:[123.3,123.6,113.4]}};
-let M=OPEN,B={},boss=false;const now={W:{},L:{}};
+// Dec 16: Bucky Irving looks retired. Seed 12's lineups and season average without him (18.3 a game out, 5.4 off the bench in).
+const AVG={12:89.3},LATEST={asOf:"Dec 15, with Bucky Irving taken out of Suttonyahu's lineup on Dec 16",avg:AVG,p:{...OPEN.p,12:[109.8,111.2,104.5]}};
+let M=LATEST,B={},boss=false;const now={W:{},L:{}};
 // slip: one pick per playoff (W champion, L beer mile), a stake for each straight bet and one for the parlay
 const SK="rbbl26slip3";let slip={who:"",pick:{W:0,L:0},st:{W:5,L:5,P:5},ty:"S"};
 try{const x=JSON.parse(localStorage.getItem(SK));if(x?.pick&&x.st)slip=x}catch{}
 // expected score is 70% projection, 30% season average; one team's week swings about 22 points
-const mean=(n,w,m)=>.7*(num(m.p?.[n]?.[w])??OPEN.p[n][w])+.3*T[n][3]/14;
+const mean=(n,w,m)=>.7*(num(m.p?.[n]?.[w])??OPEN.p[n][w])+.3*(num(m==OPEN?null:(m.avg||AVG)[n])??T[n][3]/14);
 const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)*.3989423*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
 function dist(x,m,live){
   if(typeof x=="number")return{[x]:1};
@@ -431,7 +433,7 @@ function draw(){
   $("bl").innerHTML=bracket("L",12,11,["Round 1","Round 2","Toilet Bowl"]);
   if(back)document.querySelector(back)?.focus({preventScroll:true});
   board("W",[1,2,3,4,5,6]);board("L",[7,8,9,10,11,12]);
-  for(const e of document.querySelectorAll("[data-asof]"))e.textContent="Projections from "+(M.asOf||OPEN.asOf)+". Lines move when a game goes final. The percentage is the chance behind each line.";drawBets()}
+  for(const e of document.querySelectorAll("[data-asof]"))e.textContent="Projections from "+(M.asOf||OPEN.asOf)+". Lines move on results and big news. Placed bets keep the line they got. The percentage is the chance behind each line.";drawBets()}
 
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;
   const{g}=b.dataset,n=+b.dataset.n;if(res(g,false)){say("That game is already final.");return}
